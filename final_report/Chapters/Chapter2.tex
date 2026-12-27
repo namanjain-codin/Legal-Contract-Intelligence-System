@@ -1,0 +1,108 @@
+\section{Introduction}
+
+This chapter reviews research relevant to the components of the system. Sections~\ref{sec:lit-rag} to \ref{sec:lit-multi} cover the topics that guided Phase 1: Retrieval-Augmented Generation (RAG), AI-driven contract analysis, hybrid retrieval with reranking, and multi-agent and multi-round legal QA. Sections~\ref{sec:lit-conv} and \ref{sec:lit-eval} cover the topics that guided Phase 2: conversational question answering over retrieved documents and the evaluation of RAG systems. The chapter ends with a comparison of the reviewed works and the research gaps that motivated the project.
+
+\section{Retrieval-Augmented Generation (RAG)}
+\label{sec:lit-rag}
+
+RAG was introduced by Lewis et al.~\cite{lewis2020rag}. It combines parametric memory (a pre-trained language model) with non-parametric memory (a retrieval index over external documents), so that responses are grounded in real source material and hallucination is reduced. Passages found by a dense retriever are concatenated with the query and passed to a sequence-to-sequence generator, which outperformed purely parametric models on Natural Questions, TriviaQA and WebQuestions. Gao et al.~\cite{gao2024ragsurvey} surveyed RAG techniques and divided them into Naive RAG (retrieve, then read), Advanced RAG, which adds pre-retrieval steps such as query rewriting and post-retrieval steps such as reranking, and Modular RAG, built from interchangeable components. The system developed in this project follows the Advanced RAG pattern: it reranks retrieved passages in both phases and, in Phase 2, also rewrites user questions before retrieval. Figure~\ref{fig:rag-generic} shows the general pipeline on which the system is based.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.72\textwidth}{!}{\begin{tikzpicture}[node distance=7mm and 10mm]
+\node[box, fill=cIn, minimum width=30mm] (q) {User Query};
+\node[box, fill=cApi, below=of q] (enc) {Query Encoder\\(embedding model)};
+\node[box, fill=cProc, below left=8mm and 14mm of enc] (sem) {Semantic Search\\dense vector similarity};
+\node[box, fill=cProc, below right=8mm and 14mm of enc] (kw) {Keyword Search\\inverted index lookup};
+\node[box, fill=cStore, left=6mm of sem] (vdb) {Vector\\Database};
+\node[box, fill=cStore, right=6mm of kw] (kidx) {Keyword\\Index};
+\node[box, fill=cRet, below=22mm of enc] (merge) {Candidate Merging + Source Tagging\\semantic / keyword / both};
+\node[box, fill=cRet, below=of merge] (rr) {Cross-Encoder Reranker\\weighted scoring};
+\node[box, fill=white, below=of rr] (top) {Top-$k$ Reranked Context Chunks};
+\node[box, fill=cLLM, below=of top] (llm) {Large Language Model};
+\node[box, fill=cIn, below=of llm] (out) {Generated Answer / Risk Analysis};
+\draw[arr] (q) -- (enc);
+\draw[arr] (enc) -| (sem);
+\draw[arr] (enc) -| (kw);
+\draw[arr] (vdb) -- (sem);
+\draw[arr] (kidx) -- (kw);
+\draw[arr] (sem) |- (merge);
+\draw[arr] (kw) |- (merge);
+\draw[arr] (merge) -- (rr);
+\draw[arr] (rr) -- (top);
+\draw[arr] (top) -- (llm);
+\draw[arr] (llm) -- (out);
+\draw[darr, black!50] (q.west) -- ++(-38mm,0) |- node[note, pos=0.25, left] {original\\query} (llm.west);
+\node[lbl, right=4mm of merge, text=black!60] {Retrieval};
+\node[lbl, right=12mm of rr, text=black!60] {Reranking};
+\node[lbl, right=12mm of llm, text=black!60] {Generation};
+\end{tikzpicture}}
+\caption{General Retrieval-Augmented Generation (RAG) pipeline with hybrid retrieval and reranking.}
+\label{fig:rag-generic}
+\end{figure}
+
+\section{AI-Driven Legal Contract Analysis}
+
+Hendrycks et al.~\cite{hendrycks2021cuad} released CUAD, an expert-annotated dataset of more than 500 commercial contracts labelled with 41 clause types that lawyers look for during review; the sponsorship agreements used in Phase 1 were taken from CUAD. Liu et al.~\cite{liu2025contracteval} presented ContractEval, a benchmark of LLMs on clause-level legal risk identification. LLMs found risky clauses fairly well but struggled with fine-grained risk classification and practical recommendations, a finding that the Phase 2 evaluation of category assignment confirmed for this system. Singhal et al.~\cite{singhal2024clarification} generated clarification questions to resolve ambiguous contract language, which showed how common ambiguity is and led to its use as an explicit criterion in the risk analysis prompt. Amazou et al.~\cite{amazou2025accurate} grounded LLM responses about contract law in retrieved provisions and improved factual accuracy over a standalone LLM, but their work addresses general contract law rather than the risk patterns of sponsorship agreements.
+
+\section{Hybrid Retrieval and Reranking Strategies}
+
+Purely dense retrieval struggles with exact terms and domain vocabulary. Karna et al.~\cite{karna2026hybrid} combined dense and sparse retrieval with a LLaMA generator and outperformed either mode alone on legal question answering; the proposed system follows the same idea with embedding-based semantic search and an NLTK-based inverted index. Nogueira and Cho~\cite{nogueira2019passage} showed that a cross-encoder, which reads the query and a passage together, ranks passages far more accurately than first-stage retrievers, establishing the ``retrieve, then rerank'' design; the reranker used here, BAAI/bge-reranker-base, comes from the BGE family of Xiao et al.~\cite{xiao2023cpack}. Barron et al.~\cite{barron2025bridging} combined vector stores with knowledge graphs and non-negative matrix factorisation, highlighting the value of merging several retrieval modes.
+
+\section{Multi-Agent and Multi-Round Approaches for Legal QA}
+\label{sec:lit-multi}
+
+Raptopoulos et al.~\cite{raptopoulos2025pakton} proposed PAKTON, a multi-agent framework that splits questions about long legal agreements into sub-tasks to work around context limits. Zhang et al.~\cite{zhang2025multiround} retrieved and refined context over several rounds for questions whose answers are spread across a document. The proposed system addresses the same needs without agents: through parallel category-specific searches in the analysis, and in the assistant by combining a search for the referenced clause with a search for the user's question. Buffa et al.~\cite{buffa2025enhancing} used RAG to improve legal drafting by retrieving precedents, showing the versatility of RAG in the legal field.
+
+\section{Conversational Question Answering over Retrieved Documents}
+\label{sec:lit-conv}
+
+Three lines of research informed the Phase 2 assistant. \textbf{Query rewriting:} follow-up questions such as ``is there a cap on it?'' cannot be used directly as search queries. Ma et al.~\cite{ma2023queryrewriting} proposed a ``rewrite-retrieve-read'' framework in which an LLM first rewrites the input into a better query, improving retrieval-augmented answers. \textbf{Answers with citations:} Gao et al.~\cite{gao2023alce} studied how LLMs can cite the retrieved passages behind each statement and how citation quality can be measured; citations let readers check each statement, which matters in the legal domain. \textbf{Use of long contexts:} Liu et al.~\cite{liu2024lost} showed that LLMs use information in the middle of a long context less reliably, which supports keeping the context short and reranked.
+
+\section{Evaluation of RAG Systems}
+\label{sec:lit-eval}
+
+Es et al.~\cite{es2024ragas} introduced RAGAS, a set of reference-free metrics such as faithfulness and context relevance computed with an LLM. Saad-Falcon et al.~\cite{saadfalcon2024ares} proposed ARES, which trains lightweight judges and corrects their estimates with a small set of human labels. Both rely on an LLM as evaluator. Zheng et al.~\cite{zheng2023judging} found that strong LLM judges agree with human preferences at a level close to human agreement, but also that judges are biased, for example towards longer answers, and that narrow judgements are more reliable than one holistic score. The Phase 2 evaluation follows these findings: one reference-based retrieval metric computed in code, and two LLM-as-a-judge metrics with yes/no verdicts on individual claims and clauses.
+
+\section{Comparative Analysis and Research Gaps}
+
+Table~\ref{tab:lit-compare} compares the reviewed systems with the final system. Most legal systems use a single retrieval mode without reranking, ContractEval~\cite{liu2025contracteval} evaluates risk detection without a retrieval pipeline, and the systems that answer questions do not produce a structured risk report that the user can question.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{System} & \textbf{Hybrid} & \textbf{Rerank} & \textbf{Legal} & \textbf{Risk} & \textbf{Interactive} \\
+ & \textbf{Retrieval} & & \textbf{Domain} & \textbf{Detection} & \textbf{QA} \\
+\hline
+Lewis et al. \cite{lewis2020rag} & No & No & No & No & Yes \\
+Gao et al. \cite{gao2024ragsurvey} & Survey & Survey & No & No & Survey \\
+Liu et al. \cite{liu2025contracteval} & No & No & Yes & Yes & No \\
+Karna et al. \cite{karna2026hybrid} & Yes & No & Yes & No & Yes \\
+Raptopoulos et al. \cite{raptopoulos2025pakton} & No & No & Yes & No & Yes \\
+Amazou et al. \cite{amazou2025accurate} & No & No & Yes & No & Yes \\
+Zhang et al. \cite{zhang2025multiround} & No & Yes & Yes & No & Yes \\
+Buffa et al. \cite{buffa2025enhancing} & No & No & Yes & No & No \\
+Barron et al. \cite{barron2025bridging} & Yes & No & Yes & No & Yes \\
+Singhal et al. \cite{singhal2024clarification} & No & No & Yes & No & No \\
+Ma et al. \cite{ma2023queryrewriting} & No & No & No & No & Yes \\
+\hline
+\textbf{Phase 1 system} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{No} \\
+\textbf{Final system} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
+\hline
+\end{tabular}
+\caption{Comparison of reviewed systems across key capabilities.}
+\label{tab:lit-compare}
+\end{table}
+
+The review identified six gaps. The first four motivated Phase 1 and the last two motivated Phase 2:
+\begin{enumerate}
+    \item \textbf{No sponsorship-specific analysis} of risks such as morality clauses, exclusivity, event cancellation and post-termination use of marks.
+    \item \textbf{Limited hybrid retrieval} in legal contract analysis systems.
+    \item \textbf{No cross-encoder reranking} between retrieval and the LLM in most legal RAG systems.
+    \item \textbf{No structured, actionable output} with severity, multiple categories and mitigation advice.
+    \item \textbf{No interactive follow-up on a risk report} that separates the AI's analysis from the contract's own text through citations.
+    \item \textbf{Little task-specific evaluation} of retrieval completeness, grounding and category correctness.
+\end{enumerate}
+No existing system combines all of these elements, which is the motivation for the work presented in this report.

@@ -1,0 +1,1528 @@
+{
+  "summary": {
+    "judge_model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "k": 15,
+    "recall_match_threshold": 0.6,
+    "context_recall": 0.9047619047619048,
+    "faithfulness": 0.9436598002387476,
+    "category_precision": 0.6722222222222223,
+    "json_parse_failures": 0
+  },
+  "per_category": [
+    {
+      "id": "tc_01_liability",
+      "category": "liability",
+      "gt_clauses": 1,
+      "gt_retrieved": 1,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.933
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 4,
+      "claims_supported": 18,
+      "claims_total": 22,
+      "faithfulness": 0.8181818181818182,
+      "in_category": 3,
+      "judged_clauses": 4,
+      "category_precision": 0.75,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The indemnification clause requires each Party to indemnify the other for all claims, losses, damages, and expenses arising from any act or omission, breach of covenants, or intellectual property infringement.",
+                "supported": true
+              },
+              {
+                "claim": "There is no liability cap in the contract.",
+                "supported": true
+              },
+              {
+                "claim": "There is no limitation on the scope of indemnifiable damages.",
+                "supported": true
+              },
+              {
+                "claim": "There is no requirement for the indemnifying Party to have insurance coverage.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks a mutual indemnity structure with balanced obligations.",
+                "supported": false
+              },
+              {
+                "claim": "The phrase 'any and all' appears in the clause.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause mandates payment of costs and expenses as they occur.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not provide an opportunity for the indemnifying Party to investigate, dispute, or contest the claim before payment.",
+                "supported": true
+              },
+              {
+                "claim": "The clause removes the ability to challenge potentially unfounded or excessive claims before payment is required.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The limitation clause states that neither Party shall accept any liability for the acts, omissions, errors or negligence of the other Party.",
+                "supported": true
+              },
+              {
+                "claim": "The indemnification clause requires each Party to indemnify the other for acts and omissions of the indemnifying Party.",
+                "supported": true
+              },
+              {
+                "claim": "The limitation clause attempts to shield Parties from liability for the other Party's acts.",
+                "supported": true
+              },
+              {
+                "claim": "This creates ambiguity regarding the interaction with the broad indemnification clause in Article IX.",
+                "supported": false
+              },
+              {
+                "claim": "This creates potential conflicts and uncertainty about which provision controls in different scenarios.",
+                "supported": false
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The warranty clause lacks specific carve-outs or limitations that would prevent it from triggering indemnification obligations for ordinary course of business violations.",
+                "supported": true
+              },
+              {
+                "claim": "The indemnification clause covers breach of covenants, representations, and warranties.",
+                "supported": true
+              },
+              {
+                "claim": "A breach of the warranty to comply with all laws could trigger indemnification.",
+                "supported": true
+              },
+              {
+                "claim": "Minor regulatory infractions would typically be handled through the 'due care' standard rather than full indemnification.",
+                "supported": false
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Mutual indemnification clause covering acts/omissions, misuse of property, breach of warranties, and IP infringement — core indemnification obligation."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Specifies payment timing for indemnification costs and expenses — procedural aspect of the indemnity obligation."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Broad liability disclaimer excluding liability in contract or tort for the other party's acts/omissions — core liability limitation."
+          },
+          {
+            "id": 4,
+            "in_category": false,
+            "reason": "Performance covenant requiring legal compliance, due care, and good faith — primarily a performance/regulatory obligation, not indemnification, liability cap, or insurance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_02_termination",
+      "category": "termination",
+      "gt_clauses": 2,
+      "gt_retrieved": 2,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.922,
+        0.9
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 2,
+      "claims_supported": 9,
+      "claims_total": 9,
+      "faithfulness": 1.0,
+      "in_category": 1,
+      "judged_clauses": 2,
+      "category_precision": 0.5,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause defines post-termination obligations.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not specify the conditions for termination.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not specify the procedures for termination.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not specify notice requirements for termination.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The term is tied to 'final completion of the Brochure'.",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not define what constitutes completion.",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not provide any termination rights for either party.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": false,
+            "reason": "Describes post-termination obligations (cessation of property use rights), not termination conditions, penalties, or exit mechanisms."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Defines the agreement's term and automatic termination upon completion of the Brochure (with a 90-day cap), which is a termination condition."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_03_payment",
+      "category": "payment",
+      "gt_clauses": 4,
+      "gt_retrieved": 4,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.831,
+        0.842,
+        0.941,
+        0.875
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 5,
+      "claims_supported": 18,
+      "claims_total": 19,
+      "faithfulness": 0.9473684210526315,
+      "in_category": 5,
+      "judged_clauses": 5,
+      "category_precision": 1.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The total payment obligation is capped at KRW 36,000,000",
+                "supported": true
+              },
+              {
+                "claim": "The definition of 'Contribution' is 'the entire amount of payment to be made to GGGI/Host for the Cost and the Overhead'",
+                "supported": true
+              },
+              {
+                "claim": "The clause relies on invoiced amounts subject to documentary evidence",
+                "supported": true
+              },
+              {
+                "claim": "There is no clear dispute resolution mechanism for invoice disputes",
+                "supported": false
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The first installment is due within 15 Business Days of execution",
+                "supported": true
+              },
+              {
+                "claim": "Business Days are defined as any day other than Saturday, Sunday, and a public holiday when banks are closed in Republic of Korea",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The second installment is due within 5 Business Days upon receipt of the invoice",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not specify late payment penalties or interest charges",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The contract specifies a single bank account for payments",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not provide alternative payment methods",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not require written confirmation of account details",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not specify a recourse mechanism for payments sent to incorrect accounts",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The GGGI/Host is not entitled to any additional contribution or payment except for the Contribution unless agreed in writing by the Sponsor pursuant to Article V",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not specify a process for authorizing additional costs beyond the Contribution",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Defines the Contribution amount, invoicing requirements, payment terms reference, and cap on payment — core payment terms and fee structure."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Specifies first installment amount, payment timing, and definition of business days for payment — payment schedule terms."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Specifies second installment payment timing upon invoice receipt and references bank account for payment — payment schedule and execution terms."
+          },
+          {
+            "id": 4,
+            "in_category": true,
+            "reason": "Provides bank account details for payment remittance — payment execution mechanics."
+          },
+          {
+            "id": 5,
+            "in_category": true,
+            "reason": "Limits Sponsor's payment obligation to the defined Contribution unless otherwise agreed in writing — payment obligation scope and fee structure limitation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_04_ip",
+      "category": "ip",
+      "gt_clauses": 2,
+      "gt_retrieved": 2,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.944,
+        0.794
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 4,
+      "claims_supported": 11,
+      "claims_total": 11,
+      "faithfulness": 1.0,
+      "in_category": 4,
+      "judged_clauses": 4,
+      "category_precision": 1.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The contract includes a 'not unreasonably withheld' standard for Sponsor's approval of its own IP uses.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The contract includes a 'not unreasonably withheld' standard for GGGI/Host's approval of its own IP uses.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The contract gives GGGI/Host sole discretion over uses of Sponsor's information, content, and materials.",
+                "supported": true
+              },
+              {
+                "claim": "The Sponsor has no input on its own IP usage.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause lacks specific timeframes for discontinuing use.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks specific timeframes for removing IP from materials post-termination.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not require removal of IP from materials.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Directly addresses Sponsor's right to review and approve uses of intellectual property, covering IP rights and content approval requirements."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Concerns Host's right to review and approve uses of Host Property (brand/IP assets), falling under brand usage terms and content approval."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Governs control over uses of information, content, and materials by GGGI/Host, which constitutes content approval and IP usage rights."
+          },
+          {
+            "id": 4,
+            "in_category": true,
+            "reason": "Specifies expiration of rights to use the other Party's Property (IP/brand assets) upon termination, primarily addressing IP license termination rather than general termination mechanics."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_05_dispute",
+      "category": "dispute",
+      "gt_clauses": 2,
+      "gt_retrieved": 2,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.977,
+        0.952
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 1,
+      "claims_supported": 3,
+      "claims_total": 3,
+      "faithfulness": 1.0,
+      "in_category": 1,
+      "judged_clauses": 1,
+      "category_precision": 1.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause contains the phrase 'shall be referred to and finally resolved by in accordance' which has a redundant 'by in accordance' construction.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks a specified time limit for the amicable settlement period before arbitration.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Clause covers governing law, amicable negotiation, and detailed arbitration provisions (UNCITRAL Rules, appointing authority, seat, language, finality, survival) — all core dispute resolution elements."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_06_exclusivity",
+      "category": "exclusivity",
+      "gt_clauses": 1,
+      "gt_retrieved": 1,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.968
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 2,
+      "claims_supported": 8,
+      "claims_total": 9,
+      "faithfulness": 0.8888888888888888,
+      "in_category": 1,
+      "judged_clauses": 2,
+      "category_precision": 0.5,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause grants the Sponsor an exclusive sponsorship right, which creates a significant non-compete obligation on the GGGI/Host.",
+                "supported": true
+              },
+              {
+                "claim": "The Host is restricted from allowing any other entity to sponsor the Event.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not define limitations on what constitutes a competing sponsor.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not provide carve-outs for different types of partnerships.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause reinforces the exclusivity granted to the Sponsor by making the financial contribution conditional upon the exclusive sponsorship rights.",
+                "supported": true
+              },
+              {
+                "claim": "It creates a reciprocal obligation where the Sponsor's payment is directly tied to the Host's exclusive recognition.",
+                "supported": true
+              },
+              {
+                "claim": "This potentially limits the Host's flexibility to negotiate with other parties or modify the sponsorship arrangement.",
+                "supported": false
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Clause grants exclusive sponsorship rights and restricts Host from engaging other sponsors, directly creating exclusivity restrictions."
+          },
+          {
+            "id": 2,
+            "in_category": false,
+            "reason": "Clause primarily establishes payment obligation (cash contribution) in exchange for exclusivity; the exclusivity is referenced as consideration but the clause's main focus is payment terms."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_07_confidentiality",
+      "category": "confidentiality",
+      "gt_clauses": 1,
+      "gt_retrieved": 1,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.977
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 3,
+      "claims_supported": 9,
+      "claims_total": 9,
+      "faithfulness": 1.0,
+      "in_category": 3,
+      "judged_clauses": 3,
+      "category_precision": 1.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The definition of Confidential Information lacks specific exclusions for information that is publicly available through no fault of the receiving party.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not specify a duration for confidentiality obligations post-termination.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The disclosure exception uses a 'least extent required' standard without further definition.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks specific procedural requirements for notifying the other party before making a required disclosure.",
+                "supported": true
+              },
+              {
+                "claim": "The clause references a disclosure policy URL.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause requires mutual consent for public announcements about the agreement.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Defines Confidential Information, restricts use and disclosure, and imposes protection duties — core confidentiality obligations."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Sets out permitted disclosure exceptions (legal compulsion, disclosure policy) within the confidentiality framework."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Prohibits public announcements about the agreement/event without consent — a non-disclosure/publicity control typical of confidentiality provisions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_08_performance",
+      "category": "performance",
+      "gt_clauses": 2,
+      "gt_retrieved": 0,
+      "context_recall": 0.0,
+      "gt_clause_coverage": [
+        0.091,
+        0.086
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 4,
+      "claims_supported": 13,
+      "claims_total": 13,
+      "faithfulness": 1.0,
+      "in_category": 1,
+      "judged_clauses": 4,
+      "category_precision": 0.25,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "Establishes a critical performance milestone (final completion of the Brochure) with a strict 90-day deadline",
+                "supported": true
+              },
+              {
+                "claim": "Fails to define what constitutes 'final completion'",
+                "supported": true
+              },
+              {
+                "claim": "No consequences for missing deadline",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "Imposes specific performance obligations on the Sponsor regarding selection processes and anti-corruption compliance",
+                "supported": true
+              },
+              {
+                "claim": "Lacks any defined consequences or remedies if the Sponsor breaches these warranties",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "Allows modification of performance obligations without establishing baseline deliverables",
+                "supported": true
+              },
+              {
+                "claim": "Does not require specific performance metrics",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "Exempts Sponsor-funded procurements from GGGI/Host's procurement rules",
+                "supported": true
+              },
+              {
+                "claim": "Without specifying alternative performance standards or consequences for procurement failures",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Defines contract term tied to completion of a deliverable (Brochure) within 90 days, establishing a performance milestone."
+          },
+          {
+            "id": 2,
+            "in_category": false,
+            "reason": "Concerns covenants/warranties about vendor selection processes and anti-corruption, not performance obligations or deliverables."
+          },
+          {
+            "id": 3,
+            "in_category": false,
+            "reason": "Addresses scope modification by mutual agreement, an amendment mechanism rather than core performance obligations."
+          },
+          {
+            "id": 4,
+            "in_category": false,
+            "reason": "Exempts procurement from specific rules, a compliance/procurement matter, not performance deliverables or milestones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_09_renewal",
+      "category": "renewal",
+      "gt_clauses": 2,
+      "gt_retrieved": 2,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.938,
+        0.875
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 3,
+      "claims_supported": 12,
+      "claims_total": 13,
+      "faithfulness": 0.9230769230769231,
+      "in_category": 2,
+      "judged_clauses": 3,
+      "category_precision": 0.6666666666666666,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause lacks any explicit renewal or auto-renewal mechanism.",
+                "supported": true
+              },
+              {
+                "claim": "The clause has a 90-day fixed term.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not have stated renewal provisions.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause lacks specificity regarding what constitutes a valid amendment.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks specificity regarding the required form of signature.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks specificity regarding whether electronic signatures are acceptable.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause lacks clear parameters for modifications.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks clear approval processes for modifications.",
+                "supported": false
+              },
+              {
+                "claim": "The clause lacks clear consequences for modifications.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not have defined boundaries for modifications.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": false,
+            "reason": "Defines the initial term and termination trigger (completion of Brochure), not renewal, auto-renewal, or amendment terms."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Specifies the formal amendment procedure (writing signed by both Parties), which falls under amendment terms and conditions."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Provides a mechanism for modifying the scope of activities by mutual written agreement during the Term, constituting an amendment term."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_10_morality",
+      "category": "morality",
+      "gt_clauses": 3,
+      "gt_retrieved": 2,
+      "context_recall": 0.6666666666666666,
+      "gt_clause_coverage": [
+        0.907,
+        0.97,
+        0.0
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 2,
+      "claims_supported": 5,
+      "claims_total": 8,
+      "faithfulness": 0.625,
+      "in_category": 1,
+      "judged_clauses": 2,
+      "category_precision": 0.5,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause contains representations and warranties regarding money laundering, corruption, terrorism financing, and labor violations.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks a cure period.",
+                "supported": true
+              },
+              {
+                "claim": "The contract provides the Host with unilateral grounds to terminate the agreement immediately upon breach of this clause.",
+                "supported": false
+              },
+              {
+                "claim": "Breach of this clause exposes the Sponsor to potential immediate termination.",
+                "supported": false
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The confidentiality provision prevents unauthorized disclosure of sensitive information that could damage either party's reputation.",
+                "supported": false
+              },
+              {
+                "claim": "The clause lacks specific carve-outs for situations where disclosure may be necessary to protect reputation or prevent harm.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Clause contains representations about compliance with anti-corruption, anti-money laundering, anti-terrorism financing, and core labor standards (child/forced labor) — classic morality/reputation protection warranties that typically trigger immediate termination rights if breached."
+          },
+          {
+            "id": 2,
+            "in_category": false,
+            "reason": "Standard confidentiality/non-disclosure obligation; does not address morality, reputation protection based on ethical conduct, or grounds for immediate termination for moral/ethical breaches."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_11_compliance",
+      "category": "compliance",
+      "gt_clauses": 3,
+      "gt_retrieved": 3,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 5,
+      "claims_supported": 20,
+      "claims_total": 21,
+      "faithfulness": 0.9523809523809523,
+      "in_category": 5,
+      "judged_clauses": 5,
+      "category_precision": 1.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause provides only a 'to the best of its knowledge' representation regarding potential legal violations.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not require actual knowledge or investigation.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks affirmative warranties.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not require the Sponsor to conduct due diligence on its own compliance with anti-bribery, anti-corruption, and regulatory obligations.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The representation is limited to 'to the best of its knowledge' and only covers specific prohibited activities.",
+                "supported": true
+              },
+              {
+                "claim": "It does not require affirmative compliance with anti-bribery, anti-corruption, or sanctions laws.",
+                "supported": true
+              },
+              {
+                "claim": "It does not mandate ongoing compliance monitoring.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause contains an anti-bribery representation limited to the specific procurement context of the Event.",
+                "supported": true
+              },
+              {
+                "claim": "It does not extend to the Sponsor's broader operations or other potential bribery risks.",
+                "supported": true
+              },
+              {
+                "claim": "The clause focuses on past and future conduct but lacks ongoing compliance obligations, monitoring requirements, or affirmative warranties about the Sponsor's overall anti-bribery compliance program.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause explicitly exempts the Sponsor's procurement activities from GGGI/Host's Procurement Rules.",
+                "supported": true
+              },
+              {
+                "claim": "The Procurement Rules likely contain anti-bribery, anti-corruption, and regulatory compliance requirements.",
+                "supported": false
+              },
+              {
+                "claim": "There is no requirement for the Sponsor to implement equivalent compliance measures or for GGGI/Host to monitor or verify the Sponsor's procurement compliance.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause provides a general compliance representation.",
+                "supported": true
+              },
+              {
+                "claim": "It does not specify which laws and regulations apply.",
+                "supported": true
+              },
+              {
+                "claim": "It does not require specific anti-bribery, anti-corruption, or sanctions compliance.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Representation about absence of legal proceedings alleging violation of laws, directly addressing regulatory compliance status."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Explicit warranties against money laundering, corruption, terrorist financing, and labor standard violations — core anti-corruption, sanctions, and regulatory compliance matters."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Direct anti-bribery/anti-corruption prohibition on inducements for contract awards."
+          },
+          {
+            "id": 4,
+            "in_category": true,
+            "reason": "Addresses procurement compliance obligations (carve-out from specific procurement rules), which falls within procurement compliance scope."
+          },
+          {
+            "id": 5,
+            "in_category": true,
+            "reason": "General covenant to comply with all applicable laws and regulations, a core regulatory compliance obligation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_12_warranties",
+      "category": "warranties",
+      "gt_clauses": 3,
+      "gt_retrieved": 3,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        0.823,
+        0.977,
+        1.0
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 6,
+      "claims_supported": 19,
+      "claims_total": 19,
+      "faithfulness": 1.0,
+      "in_category": 4,
+      "judged_clauses": 6,
+      "category_precision": 0.6666666666666666,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The warranty clause lacks specific carve-outs or limitations.",
+                "supported": true
+              },
+              {
+                "claim": "The clause has no defined scope, measurable standards, or limitation of liability.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause includes specific compliance warranties regarding money laundering, corruption, and labor standards.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks any stated consequences for breach.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause includes both past and future infringement warranties.",
+                "supported": true
+              },
+              {
+                "claim": "The clause has no limitation on scope or liability.",
+                "supported": true
+              },
+              {
+                "claim": "The clause lacks any disclaimer of indirect damages or limitation on remedies.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause lacks any stated consequences or remedies for breach.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause requires payment of all costs and expenses with no cap on liability.",
+                "supported": true
+              },
+              {
+                "claim": "The clause explicitly covers breach of representations and warranties in subsection (iii).",
+                "supported": true
+              },
+              {
+                "claim": "The clause provides no limitation on the scope of damages or liability.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 6,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause requires payment of costs and expenses as they occur.",
+                "supported": true
+              },
+              {
+                "claim": "The clause states that Article IX shall survive termination or expiration of the Agreement.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Contains explicit covenants, warranties, and representations regarding legal compliance, due care, and good faith performance."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Explicit representations and warranties by Sponsor regarding legal proceedings, money laundering, corruption, terrorism financing, and labor standards."
+          },
+          {
+            "id": 3,
+            "in_category": true,
+            "reason": "Explicit representations and warranties by Sponsor regarding rights granted, non-encumbrance, and non-infringement of third-party IP rights."
+          },
+          {
+            "id": 4,
+            "in_category": true,
+            "reason": "Explicit representations and warranties by GGGI/Host regarding exclusive sponsorship rights and non-encumbrance."
+          },
+          {
+            "id": 5,
+            "in_category": false,
+            "reason": "Primarily an indemnification clause covering multiple triggers (acts/omissions, misuse of property, breach of warranties, IP infringement); warranty breach is only one of several indemnification bases."
+          },
+          {
+            "id": 6,
+            "in_category": false,
+            "reason": "Addresses indemnification payment mechanics and survival post-termination; procedural aspect of indemnity, not warranties themselves."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_13_assignment",
+      "category": "assignment",
+      "gt_clauses": 3,
+      "gt_retrieved": 3,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 4,
+      "claims_supported": 11,
+      "claims_total": 11,
+      "faithfulness": 1.0,
+      "in_category": 3,
+      "judged_clauses": 4,
+      "category_precision": 0.75,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause grants the Sponsor unilateral right to assign, transfer, or sub-license to an Affiliate without requiring GGGI's consent",
+                "supported": true
+              },
+              {
+                "claim": "creating an imbalance where the Sponsor can unilaterally transfer rights while GGGI cannot",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The Sponsor's guarantee of Affiliate compliance is a one-sided obligation",
+                "supported": true
+              },
+              {
+                "claim": "providing no reciprocal protection or recourse for GGGI if the Sponsor defaults on the guarantee",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The broad definition of 'Affiliate' could allow the Sponsor to assign rights to entities with minimal ownership (just over 50%)",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause creates a unilateral guarantee obligation",
+                "supported": true
+              },
+              {
+                "claim": "does not address GGGI's right to terminate or seek damages if the Affiliate breaches the agreement",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Directly addresses assignment restrictions and exceptions, including sub-licensing and transfer to affiliates."
+          },
+          {
+            "id": 2,
+            "in_category": true,
+            "reason": "Sets a condition on assignment to affiliates (guarantor obligation), forming part of the assignment framework."
+          },
+          {
+            "id": 3,
+            "in_category": false,
+            "reason": "Defines 'Affiliate' — a defined term used in the assignment clause, but primarily a definition/interpretation provision."
+          },
+          {
+            "id": 4,
+            "in_category": true,
+            "reason": "Guarantees affiliate compliance upon assignment, a direct consequence of the assignment provision."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_14_force_majeure",
+      "category": "force_majeure",
+      "gt_clauses": 0,
+      "gt_retrieved": 0,
+      "context_recall": null,
+      "gt_clause_coverage": [],
+      "json_parsed": true,
+      "flagged_clauses": 4,
+      "claims_supported": 13,
+      "claims_total": 13,
+      "faithfulness": 1.0,
+      "in_category": 0,
+      "judged_clauses": 4,
+      "category_precision": 0.0,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause lacks any force majeure, event cancellation, postponement, refund, or make-good provisions.",
+                "supported": true
+              },
+              {
+                "claim": "If the Event is cancelled, postponed, or cannot be executed due to unforeseen circumstances, there is no mechanism for refunds, make-good arrangements, or alternative performance obligations.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause explicitly disclaims any responsibility for costs related to the Event.",
+                "supported": true
+              },
+              {
+                "claim": "The contract lacks force majeure or cancellation provisions.",
+                "supported": true
+              },
+              {
+                "claim": "If the Event is cancelled or postponed due to unforeseen circumstances, there is no mechanism for cost recovery, refunds, or alternative arrangements.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 3,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This termination clause lacks any provisions addressing what happens if the Event is cancelled, postponed, or rendered impossible due to force majeure events.",
+                "supported": true
+              },
+              {
+                "claim": "There is no mechanism for refunds of pre-paid amounts, make-good arrangements, or alternative performance obligations.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The contract has a fixed 90-day term with no force majeure or extension provisions.",
+                "supported": true
+              },
+              {
+                "claim": "There is no mechanism for postponement, refunds of unearned contributions, or make-good arrangements if the Event is delayed or cancelled.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": false,
+            "reason": "Clause concerns mutual modification of event activities, not force majeure, cancellation, postponement, refunds, or make-good provisions."
+          },
+          {
+            "id": 2,
+            "in_category": false,
+            "reason": "Clause is a cost allocation/liability disclaimer, not force majeure or event cancellation/postponement/refund provisions."
+          },
+          {
+            "id": 3,
+            "in_category": false,
+            "reason": "Clause addresses post-termination IP/property rights, not force majeure or event-related risk provisions."
+          },
+          {
+            "id": 4,
+            "in_category": false,
+            "reason": "Clause defines agreement term and duration, not force majeure, cancellation, postponement, refund, or make-good provisions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tc_15_post_termination",
+      "category": "post_termination",
+      "gt_clauses": 3,
+      "gt_retrieved": 3,
+      "context_recall": 1.0,
+      "gt_clause_coverage": [
+        1.0,
+        0.826,
+        1.0
+      ],
+      "json_parsed": true,
+      "flagged_clauses": 2,
+      "claims_supported": 8,
+      "claims_total": 8,
+      "faithfulness": 1.0,
+      "in_category": 1,
+      "judged_clauses": 2,
+      "category_precision": 0.5,
+      "faithfulness_verdict": {
+        "clauses": [
+          {
+            "id": 1,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "The clause mandates immediate discontinuation of all property use upon termination.",
+                "supported": true
+              },
+              {
+                "claim": "The clause fails to specify any transition period for removing branding, returning materials, or selling off existing inventory.",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not provide a reasonable sell-off period.",
+                "supported": true
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "quote_supported": true,
+            "claims": [
+              {
+                "claim": "This clause addresses indemnification survival.",
+                "supported": true
+              },
+              {
+                "claim": "The clause does not explicitly cover post-termination obligations related to branding removal, material returns, or continued use of marks.",
+                "supported": true
+              },
+              {
+                "claim": "The contract does not include post-termination cleanup obligations in Article IX.",
+                "supported": true
+              }
+            ]
+          }
+        ]
+      },
+      "category_precision_verdict": {
+        "verdicts": [
+          {
+            "id": 1,
+            "in_category": true,
+            "reason": "Clause directly addresses post-termination obligations to cease use of the other party's property (branding/marks)."
+          },
+          {
+            "id": 2,
+            "in_category": false,
+            "reason": "Clause primarily concerns indemnity payment obligations surviving termination, not post-termination branding, sell-off, or material return obligations."
+          }
+        ]
+      }
+    }
+  ]
+}

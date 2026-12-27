@@ -1,0 +1,291 @@
+\section{Introduction}
+
+This chapter presents the results of both phases. Section~\ref{sec:p1results} summarises the Phase 1 results, obtained on five CUAD sponsorship agreements with the OpenAI models; they describe the Phase 1 version of the pipeline and are included for comparison. Sections~\ref{sec:p2setup} to \ref{sec:ratelimit} present the Phase 2 results, all measured on the final system with the NVIDIA NIM models: the quality evaluation, the extended risk categories, latency and progress tracking, the QnA assistant, and an observation about provider rate limits.
+
+\section{Phase 1 Results (Summary)}
+\label{sec:p1results}
+
+In Phase 1 the system was tested on five sponsorship agreements from CUAD~\cite{hendrycks2021cuad}, from sports, healthcare, green energy, technology and corporate events, with 20 to 58 chunks each. Indexing took 7.11~s on average and under ten seconds for every document (Figure~\ref{fig:p1recap}(a)); a second submission of the same document skipped indexing, confirming the Redis deduplication. Per risk query, semantic search returned 27.8 candidates and keyword search 10.5, which combined into 28.6 unique candidates; keyword search contributed 3.2 candidates per query that semantic search had missed, mostly for exact legal terms. Reranking ran for every query, with a cold-start delay of 9.3--21.1~s for the first batch and about 1.2~s for later batches. The end-to-end time averaged 46.79~s (Table~\ref{tab:p1latency}), dominated by LLM analysis and reranking (Figure~\ref{fig:p1recap}(b)), and each document contained on average 3.2 clauses that belonged to more than one category, such as termination with payment.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{plots/phase1_recap.pdf}
+\caption{Phase 1 results: (a) indexing time per document, (b) share of end-to-end latency per stage.}
+\label{fig:p1recap}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Pipeline stage (Phase 1, 10 categories)} & \textbf{Average (s)} & \textbf{Range (s)} \\
+\hline
+Document indexing & 7.11 & 4.85--9.39 \\
+Hybrid retrieval ($\times$10 queries) & 11.92 & 8.45--16.72 \\
+Cross-encoder reranking ($\times$10 queries) & 15.85 & 13.22--27.44 \\
+LLM risk analysis ($\times$10, parallel) & 19.01 & 12.85--32.92 \\
+\hline
+\textbf{Total end-to-end} & \textbf{46.79} & \textbf{38.61--58.07} \\
+\hline
+\end{tabular}
+\caption{Phase 1 end-to-end latency averaged across five CUAD documents.}
+\label{tab:p1latency}
+\end{table}
+
+\section{Phase 2 Experimental Setup}
+\label{sec:p2setup}
+
+The Phase 2 experiments ran the final system on an Apple silicon laptop (macOS, arm64). The server, reranker and evaluation harness ran locally; Astra DB and the NVIDIA NIM models (free tier) were accessed over the internet. Two distinct sponsorship agreements were used (Table~\ref{tab:p2docs}); the University contract was analysed twice to observe the variation between runs. Each contract was analysed once with indexing (\emph{fresh}) and once with the index in place (\emph{cached}), with a 75-second pause between runs to stay within the provider's rate limit. These measurements were taken before the retry mechanism of Section~\ref{sec:ratelimit} was added; no rate-limit errors occurred in the reported runs.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|l|}
+\hline
+\textbf{Contract} & \textbf{Pages} & \textbf{Words} & \textbf{Chunks} & \textbf{Used for} \\
+\hline
+GGGI--Hanwha sponsorship agreement & 10 & 3,560 & 39 & benchmark, latency, categories \\
+\hline
+University sponsorship contract & 4 & 1,045 & 9 & latency (two runs), categories, QnA assistant \\
+\hline
+\end{tabular}
+\caption{Contracts used in the Phase 2 experiments.}
+\label{tab:p2docs}
+\end{table}
+
+\section{Evaluation Results}
+\label{sec:evalresults}
+
+The evaluation harness was run on the fifteen-case benchmark. All fifteen LLM outputs were valid JSON. Table~\ref{tab:evalresults} and Figure~\ref{fig:evalcat} give the results per category.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Category} & \textbf{GT found} & \textbf{Recall@15} & \textbf{Claims supp.} & \textbf{Faithfulness} & \textbf{In-category} & \textbf{Cat. Precision} \\
+\hline
+Termination & 2/2 & 1.00 & 9/9 & 1.00 & 1/2 & 0.50 \\
+Exclusivity & 1/1 & 1.00 & 8/9 & 0.89 & 1/2 & 0.50 \\
+Liability & 1/1 & 1.00 & 18/22 & 0.82 & 3/4 & 0.75 \\
+IP Rights & 2/2 & 1.00 & 11/11 & 1.00 & 4/4 & 1.00 \\
+Payment & 4/4 & 1.00 & 18/19 & 0.95 & 5/5 & 1.00 \\
+Performance & 0/2 & 0.00 & 13/13 & 1.00 & 1/4 & 0.25 \\
+Dispute & 2/2 & 1.00 & 3/3 & 1.00 & 1/1 & 1.00 \\
+Confidentiality & 1/1 & 1.00 & 9/9 & 1.00 & 3/3 & 1.00 \\
+Renewal & 2/2 & 1.00 & 12/13 & 0.92 & 2/3 & 0.67 \\
+Morality & 2/3 & 0.67 & 5/8 & 0.63 & 1/2 & 0.50 \\
+\hline
+Compliance & 3/3 & 1.00 & 20/21 & 0.95 & 5/5 & 1.00 \\
+Warranties & 3/3 & 1.00 & 19/19 & 1.00 & 4/6 & 0.67 \\
+Assignment & 3/3 & 1.00 & 11/11 & 1.00 & 3/4 & 0.75 \\
+Force Majeure$^\dagger$ & 0/0 & n/a & 13/13 & 1.00 & 0/4 & 0.00 \\
+Post-Termination & 3/3 & 1.00 & 8/8 & 1.00 & 1/2 & 0.50 \\
+\hline
+\textbf{Macro average} & \textbf{29/32} & \textbf{0.905} & \textbf{177/188} & \textbf{0.944} & \textbf{35/51} & \textbf{0.672} \\
+\hline
+\end{tabular}
+\caption{Evaluation results per category; categories below the line were added in Phase 2. $^\dagger$Negative case: the contract has no force majeure clause.}
+\label{tab:evalresults}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{plots/eval_per_category.pdf}
+\caption{Context Recall@15, Faithfulness and Category Precision per risk category.}
+\label{fig:evalcat}
+\end{figure}
+
+\textbf{Retrieval.} Retrieval found 29 of the 32 ground-truth clauses (macro Recall@15 of 0.905); twelve of the fourteen categories with ground truth scored 1.00. The clear failure was \emph{performance} (0.00). Its ground-truth clauses are the lists of obligations in Articles IV.A and IV.B (``the Sponsor shall perform the following \dots''), and only about 9\% of their five-word sequences appeared in the retrieved chunks. The query asks for ``deliverables, milestones, and consequences of non-performance'', words the contract does not use, and the reranker preferred chunks about penalties and termination. \emph{Morality} missed one of three clauses.
+
+\textbf{Grounding.} Of 188 quotes and factual claims, 177 were supported (macro Faithfulness of 0.944). All 51 quoted clauses were found in the context, so every unsupported item was a statement in an explanation. The lowest score was \emph{morality} (0.63), where the model claimed that a breach of the reputation clause allowed immediate termination, which the contract does not say.
+
+\textbf{Category assignment.} Category Precision was the weakest metric (0.672; 35 of 51 clauses in the right category). Clauses were often filed under a neighbouring category: a clause ending the use of the other party's property after termination appeared under \emph{termination} rather than \emph{post-termination}, and procurement clauses appeared under \emph{performance} rather than \emph{compliance}. For the negative \emph{force majeure} case, the model reported four unrelated clauses. Their recommendations did suggest adding a force majeure clause, so the model noticed the missing protection but could only report it by attaching it to an existing clause. Re-grading the same output several times left recall unchanged but moved Category Precision by a few points, so judge-based scores should be read as approximate.
+
+Table~\ref{tab:p1p2cats} compares the original and the new categories. The new categories retrieved all their ground-truth clauses and were almost fully grounded; excluding the negative case, their precision (0.73) matched that of the original ten (0.72).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Group} & \textbf{Recall@15} & \textbf{Faithfulness} & \textbf{Category Precision} \\
+\hline
+Phase 1 categories (10) & 0.867 & 0.920 & 0.717 \\
+Phase 2 categories (5) & 1.000$^\ast$ & 0.990 & 0.583 \\
+Phase 2 categories without the negative case (4) & 1.000 & 0.988 & 0.729 \\
+\hline
+\end{tabular}
+\caption{Average scores of the original and the new categories. $^\ast$Over the four categories with ground truth.}
+\label{tab:p1p2cats}
+\end{table}
+
+\section{Extended Risk Categories in Practice}
+
+Figure~\ref{fig:catdist} shows the number of flagged clauses per category on the two contracts. All fifteen categories produced findings on the GGGI--Hanwha contract, and the new categories accounted for 23 of 56 category labels in its first run (41\%) and about 36\% of the labels in the University runs. Force majeure produced findings on both contracts although neither has such a clause, repeating the behaviour of the negative benchmark case. Table~\ref{tab:newcatexamples} shows risks found by the new categories that the Phase 1 taxonomy could not reach.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth]{plots/category_distribution.pdf}
+\caption{Average number of flagged clauses per category and run; the shaded area marks the Phase 2 categories.}
+\label{fig:catdist}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{2.1cm}|C{1.2cm}|L{6.2cm}|L{4.2cm}|}
+\hline
+\textbf{Category} & \textbf{Risk} & \textbf{Clause (excerpt)} & \textbf{Recommendation (excerpt)} \\
+\hline
+Compliance & MEDIUM & ``to the best of its knowledge, the Sponsor is not engaged in money laundering, corruption, \dots'' & Replace the knowledge qualifier with an affirmative representation. \\
+\hline
+Assignment & HIGH & ``This Agreement may not be assigned without prior written consent \dots\ provided however, that the Sponsor may assign \dots\ to an Affiliate'' & Require consent for assignment to an affiliate as well. \\
+\hline
+Post-Termination & HIGH & ``Upon termination or expiration \dots\ each Party shall immediately discontinue the use of such other Party's [Property]'' & Add a 30--90 day transition period for removing branding. \\
+\hline
+\end{tabular}
+\caption{Examples of risks found by the Phase 2 categories (GGGI--Hanwha agreement).}
+\label{tab:newcatexamples}
+\end{table}
+
+Multi-category clauses remained common: 18--19\% of the clauses in the GGGI runs and 33--50\% in the shorter University contract, where each clause is retrieved by more category queries. The number of flagged clauses varied between runs of the same contract (42 and 45 for GGGI--Hanwha, 12 to 15 over four University runs), a variation that comes from the LLM.
+
+\section{Analysis Latency and Progress Tracking}
+
+Table~\ref{tab:p2latency} and Figure~\ref{fig:latency} give the latency of each Phase 2 run.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Run} & \textbf{Indexing (s)} & \textbf{Retrieval + rerank (s)} & \textbf{LLM analysis (s)} & \textbf{Total (s)} & \textbf{Clauses} \\
+\hline
+GGGI--Hanwha, fresh & 21.54 & 29.47 & 29.70 & 80.71 & 42 \\
+GGGI--Hanwha, cached & -- & 26.03 & 23.72 & 49.77 & 45 \\
+University run 1, fresh & 4.49 & 4.45 & 9.83 & 18.77 & 15 \\
+University run 1, cached & -- & 7.40 & 51.07 & 58.47 & 12 \\
+University run 2, fresh & 5.01 & 5.45 & 13.12 & 23.58 & 15 \\
+University run 2, cached & -- & 4.63 & 14.39 & 19.03 & 14 \\
+\hline
+\end{tabular}
+\caption{Phase 2 stage-wise latency per run (15 risk categories).}
+\label{tab:p2latency}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{plots/latency_breakdown.pdf}
+\caption{Phase 2 latency breakdown for fresh and cached runs.}
+\label{fig:latency}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Indexing} the 39-chunk contract took 21.5~s: 6.9~s for extraction and language detection, 2.0~s for the keyword index, 5.9~s for embeddings and 6.8~s for writing to Astra DB. The 9-chunk contract took 4.5--5.0~s.
+    \item \textbf{Retrieval and reranking} of fifteen queries took 26--29~s on the larger contract, with 29.6 unique candidates per query and 1.1--1.3~s per reranking batch (no cold start, as the model is loaded at start-up). On the 9-chunk contract every query retrieved all nine chunks, fewer than $k_{rerank}$, so reranking was skipped.
+    \item \textbf{LLM analysis} lasts as long as the slowest of the fifteen parallel calls. Calls took 2.1--29.6~s, with run medians of 4.4--15.0~s. The 58.5~s outlier came from one call that took 51.1~s at the provider while the other fourteen finished within 15~s.
+    \item \textbf{Compared with Phase 1} (46.79~s for ten categories on 20--58 chunks with OpenAI models), the final system analysed fifteen categories of a 39-chunk contract in 49.8~s cached and 80.7~s fresh on free-tier models. Because categories run in parallel, 50\% more categories did not change the order of magnitude of the analysis time.
+\end{itemize}
+
+Figure~\ref{fig:progress} reconstructs the progress bar during the fresh GGGI--Hanwha run from the measured stage, reranking and LLM completion times. The bar advanced at every stage boundary, moved steadily during reranking, and advanced fifteen times during analysis. The longest pause was about 10~s at the start of retrieval, when the fifteen hybrid searches run together. Manual tests confirmed that re-uploading an indexed document started at 55\%, reloading the page resumed the job, a PDF without text ended with a clear error, and unsupported or empty files were rejected.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{plots/progress_curve.pdf}
+\caption{Progress shown to the user during a fresh analysis of the 39-chunk contract.}
+\label{fig:progress}
+\end{figure}
+
+\section{QnA Assistant Results}
+
+The assistant was tested on the University contract with fourteen questions: four about the report, four about the contract only, three mixed, two follow-ups and one about a non-existent clause (Table~\ref{tab:chatresults}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{6.4cm}|c|c|c|c|c|}
+\hline
+\textbf{Question (type)} & \textbf{Rewrite} & \textbf{[C]} & \textbf{[D]} & \textbf{First words (s)} & \textbf{Total (s)} \\
+\hline
+Why is clause 2 high risk \dots? (report) & yes & 2 & 1 & 21.82$^\ast$ & 24.89 \\
+Explain clause \#1 in simple terms. (report) & yes & 1 & 0 & 4.56 & 8.24 \\
+Which three clauses should I negotiate first? (report) & no & 3 & 0 & 2.72 & 7.83 \\
+Summarise the main risks in plain English. (report) & no & 10 & 0 & 5.55 & 10.37 \\
+What is the governing law? (contract) & no & 1 & 1 & 3.62 & 4.83 \\
+How are notices delivered? (contract) & no & 0 & 1 & 3.14 & 5.90 \\
+Who owns the intellectual property? (contract) & no & 0 & 2 & 3.58 & 5.85 \\
+When does the agreement start and end? (contract) & no & 0 & 5 & 3.92 & 6.97 \\
+Clause 2 \dots\ does the University indemnify me? (mixed) & yes & 1 & 2 & 4.45 & 6.80 \\
+\quad Is there a cap on it? (follow-up) & yes & 1 & 2 & 3.93 & 5.91 \\
+Why is clause 1 risky \dots\ cancelled events? (mixed) & yes & 1 & 1 & 4.30 & 7.42 \\
+\quad What if the event is postponed instead? (follow-up) & yes & 1 & 2 & 4.44 & 7.94 \\
+Is the clause on the University's name consistent \dots? (mixed) & no & 1 & 5 & 5.21 & 9.98 \\
+What does clause 40 say? (invalid) & yes & 2 & 0 & 4.00 & 4.57 \\
+\hline
+\textbf{Median} & 7 of 14 & & & \textbf{4.15} & \textbf{7.20} \\
+\hline
+\end{tabular}
+\caption{QnA assistant results; [C] and [D] count report and contract citations. $^\ast$First request of the session.}
+\label{tab:chatresults}
+\end{table}
+
+\textbf{Latency.} The median time to the first words was 4.15~s and to the complete answer 7.20~s. The first question took 21.8~s, most likely a cold start at the provider; all others showed their first words within 2.7--5.6~s. Contract-only questions were fastest because they skip the rewrite, and report questions took longest because their answers were longest.
+
+\textbf{Source use.} Citations followed the question type. Report questions cited mainly [C] sources (the summary cited ten clauses), contract-only questions cited [D] sources, and mixed and follow-up questions cited both. The citation check never had to remove a tag, so the model never cited a source it had not received. The rewriter turned ``Why is clause 2 high risk?'' into ``Contractor indemnification and defense obligations to University'' and the follow-up ``Is there a cap on it?'' into ``liability cap limitation on damages''. In one case it returned a follow-up unchanged, and in another it did not mark clause 2 as referenced, so Search A was not used; both answers were still correct because the report and history were in the prompt. Table~\ref{tab:chatsamples} shows shortened answers.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{3.4cm}|L{10.6cm}|}
+\hline
+\textbf{Question} & \textbf{Answer (shortened)} \\
+\hline
+Report: Why is clause 2 high risk? & ``Clause 2 [C2] is flagged as HIGH risk because it contains an overly broad indemnification clause \dots\ the clause requires Contractor to indemnify the University for \emph{all} losses \dots\ with no cap.'' \\
+\hline
+Contract: What is the governing law? & ``The governing law of this agreement is California law \dots\ the same provision appears in the contract excerpts as [D3].'' \\
+\hline
+Mixed: Does the University indemnify me anywhere? & ``I don't see any reciprocal indemnification clause \dots\ [D2] shows the one-sided indemnification clause \dots\ consistent with what the risk report identified in [C2].'' \\
+\hline
+Invalid: What does clause 40 say? & ``I couldn't find clause \#40 in the risk report. The report only contains 12 flagged clauses, numbered [C1] through [C12].'' \\
+\hline
+\end{tabular}
+\caption{Sample answers of the QnA assistant.}
+\label{tab:chatsamples}
+\end{table}
+
+In the screenshot session (Figure~\ref{fig:ui-chat}) the new analysis numbered the indemnity clause 3 instead of 2, while the question still said ``clause 2''. The assistant answered from the indemnity clause and cited it correctly as [C3], showing that answers follow the content of the sources and not only the number typed.
+
+\section{Provider Rate Limits and Incomplete Analyses}
+\label{sec:ratelimit}
+
+In a first attempt at the Phase 2 measurements, six analyses were started back to back. Each sends fifteen parallel LLM requests plus embedding requests, and the provider's free tier began rejecting requests with HTTP status 429 (Too Many Requests). The pipeline caught these errors per category, so the analyses completed, but the affected categories returned no findings: in the worst run, 14 of 15 calls were rejected and the report held a single clause instead of 12--15, with no warning in the interface. This failure mode was fixed with the retry and reporting mechanism described in Section~\ref{sec:other}.
+
+The fix was tested on the University contract by wrapping the model client so that failures could be injected, and by repeating the original back-to-back scenario against the real provider (Table~\ref{tab:retrytests}). For the injected failures the retry delays were shortened to 0.2--1~s to keep the test short; the back-to-back runs used the normal delays.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{6.2cm}|c|L{2.3cm}|L{3.6cm}|}
+\hline
+\textbf{Scenario} & \textbf{Model calls} & \textbf{Failed categories} & \textbf{Outcome} \\
+\hline
+First 12 calls rejected with 429 (injected) & 27 & none & all 15 categories recovered by retries \\
+\hline
+Payment and warranties always rejected (injected) & 23 & payment, warranties & both reported after five attempts; the other 13 analysed \\
+\hline
+Renewal returns unreadable text (injected) & 15 & renewal & reported as ``answer could not be read'' \\
+\hline
+Three real analyses back to back, third run & 52 & none & 37 real 429 errors retried; complete report in 36.0~s \\
+\hline
+\end{tabular}
+\caption{Tests of the retry and reporting mechanism on the University contract.}
+\label{tab:retrytests}
+\end{table}
+
+The first two back-to-back runs needed no retries and took 28.7~s and 23.0~s. The third run, which reproduced the original failure, received 37 rate-limit errors; every rejected call was retried successfully, and all fifteen categories were analysed. The cost of this robustness is time: under heavy load an analysis waits instead of failing, which made the third run about ten seconds slower. During the same tests, one analysis started immediately after a server restart failed with a database read timeout. It ended with a clear error message rather than an incomplete report, but database calls are not yet retried.
+
+\section{Summary}
+
+In Phase 1 the pipeline analysed five CUAD agreements in 46.79~s on average. In Phase 2 the evaluation measured a Context Recall@15 of 0.905, a Faithfulness of 0.944 and a Category Precision of 0.672: retrieval and grounding are strong, the new categories perform at least as well as the original ones, and category assignment and absent clause types are the main weaknesses. The final pipeline analysed fifteen categories in 19--81~s, with a progress bar that follows the real work. The QnA assistant showed first words after a median of 4.15~s and cited the right kind of source for each question. Testing revealed that provider rate limits could silently remove categories from a report; with retries and explicit reporting of failed categories, the original failing scenario now produces a complete report.

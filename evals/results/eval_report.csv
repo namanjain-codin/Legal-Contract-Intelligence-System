@@ -1,0 +1,17 @@
+category,gt_clauses,gt_retrieved,context_recall,flagged_clauses,json_parsed,claims_supported,claims_total,faithfulness,in_category,judged_clauses,category_precision
+liability,1,1,1.0,4,True,18,22,0.8181818181818182,3,4,0.75
+termination,2,2,1.0,2,True,9,9,1.0,1,2,0.5
+payment,4,4,1.0,5,True,18,19,0.9473684210526315,5,5,1.0
+ip,2,2,1.0,4,True,11,11,1.0,4,4,1.0
+dispute,2,2,1.0,1,True,3,3,1.0,1,1,1.0
+exclusivity,1,1,1.0,2,True,8,9,0.8888888888888888,1,2,0.5
+confidentiality,1,1,1.0,3,True,9,9,1.0,3,3,1.0
+performance,2,0,0.0,4,True,13,13,1.0,1,4,0.25
+renewal,2,2,1.0,3,True,12,13,0.9230769230769231,2,3,0.6666666666666666
+morality,3,2,0.6666666666666666,2,True,5,8,0.625,1,2,0.5
+compliance,3,3,1.0,5,True,20,21,0.9523809523809523,5,5,1.0
+warranties,3,3,1.0,6,True,19,19,1.0,4,6,0.6666666666666666
+assignment,3,3,1.0,4,True,11,11,1.0,3,4,0.75
+force_majeure,0,0,,4,True,13,13,1.0,0,4,0.0
+post_termination,3,3,1.0,2,True,8,8,1.0,1,2,0.5
+MACRO AVERAGE,,,0.905,,,,,0.944,,,0.672

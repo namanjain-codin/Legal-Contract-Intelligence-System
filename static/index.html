@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepRead AI · Legal Risk Detection</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232a4fd6'/%3E%3Cpath d='M12 5v14M7 8h10M9 19h6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></svg>
+        </span>
+        <span class="brand__name">DeepRead AI</span>
+        <span class="brand__tag">Legal Risk Detection</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Upload view ===== -->
+    <section id="view-upload" class="view">
+      <div class="intro">
+        <h1>Find the risky clauses in a contract</h1>
+        <p>Upload a sponsorship or commercial agreement. DeepRead checks it against 15 risk categories and explains each risky, ambiguous or one-sided clause, with a suggested negotiation for each.</p>
+      </div>
+
+      <form id="upload-form" class="card upload-card">
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".pdf,.docx,.pptx,.xlsx,.xls,.jpg,.jpeg,.png,.zip" hidden>
+          <svg class="dropzone__icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="M9.5 14.5 12 12l2.5 2.5"/></svg>
+          <span class="dropzone__title">Drag and drop your contract here</span>
+          <span class="dropzone__sub">or <span class="link">browse files</span></span>
+          <span class="dropzone__hint">PDF, DOCX, PPTX, XLSX, PNG/JPG, ZIP · up to 25 MB</span>
+        </label>
+
+        <div id="file-chip" class="file-chip" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          <span id="file-name" class="file-chip__name"></span>
+          <span id="file-size" class="file-chip__size"></span>
+          <button type="button" id="file-clear" class="icon-btn" aria-label="Remove file">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p id="upload-error" class="form-error" role="alert" hidden></p>
+
+        <button id="analyze-btn" type="submit" class="btn btn--primary btn--block" disabled>Analyse contract</button>
+      </form>
+
+      <div class="categories-preview">
+        <h2>What gets checked</h2>
+        <ul id="category-pills" class="pills"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Progress view ===== -->
+    <section id="view-progress" class="view" hidden>
+      <div class="card progress-card">
+        <div class="progress-card__head">
+          <div>
+            <p class="eyebrow">Analysing</p>
+            <h2 id="progress-filename" class="progress-card__file"></h2>
+          </div>
+          <div id="progress-percent" class="progress-card__percent">0%</div>
+        </div>
+
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+        <p id="progress-message" class="progress-card__message">Uploading…</p>
+
+        <ol id="steps" class="steps"></ol>
+
+        <p class="progress-card__foot">
+          <span>Elapsed <strong id="progress-elapsed">0s</strong></span>
+          <span class="muted">Usually 30 seconds to 2 minutes, depending on document size.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Results view ===== -->
+    <section id="view-results" class="view" hidden>
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">Risk report</p>
+          <h1 id="results-filename" class="results-head__file"></h1>
+          <p id="results-meta" class="muted"></p>
+        </div>
+        <div class="results-head__actions">
+          <button id="download-btn" type="button" class="btn btn--ghost">Download JSON</button>
+          <button id="new-btn" type="button" class="btn btn--primary">Analyse another</button>
+        </div>
+      </div>
+
+      <div id="failed-warning" class="warning card" role="alert" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <div class="warning__body">
+          <p id="failed-title" class="warning__title"></p>
+          <p id="failed-text" class="warning__text"></p>
+        </div>
+        <button id="failed-retry" type="button" class="btn btn--ghost">Analyse again</button>
+      </div>
+
+      <div class="stats">
+        <button type="button" class="stat" data-level="all"><span class="stat__num" id="stat-total">0</span><span class="stat__label">Total risks</span></button>
+        <button type="button" class="stat stat--high" data-level="high"><span class="stat__num" id="stat-high">0</span><span class="stat__label">High</span></button>
+        <button type="button" class="stat stat--medium" data-level="medium"><span class="stat__num" id="stat-medium">0</span><span class="stat__label">Medium</span></button>
+        <button type="button" class="stat stat--low" data-level="low"><span class="stat__num" id="stat-low">0</span><span class="stat__label">Low</span></button>
+      </div>
+
+      <div class="filters-wrap">
+      <div class="filters card">
+        <div class="segmented" role="group" aria-label="Filter by risk level">
+          <button type="button" data-level="all" class="is-active">All</button>
+          <button type="button" data-level="high">High</button>
+          <button type="button" data-level="medium">Medium</button>
+          <button type="button" data-level="low">Low</button>
+        </div>
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <input id="search" type="search" placeholder="Search clauses…" aria-label="Search clauses">
+      </div>
+      </div>
+
+      <p id="showing" class="showing muted"></p>
+      <div id="clause-list" class="clause-list"></div>
+
+      <div id="clean-categories" class="card clean-categories" hidden>
+        <h3>No risky clauses found for</h3>
+        <ul class="pills" id="clean-pills"></ul>
+        <p class="muted small">Only clauses that are present in the contract are flagged. If a protection such as force majeure is missing entirely, it will not appear here.</p>
+      </div>
+    </section>
+
+    <!-- ===== Error view ===== -->
+    <section id="view-error" class="view" hidden>
+      <div class="card error-card">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <h2>Analysis failed</h2>
+        <p id="error-message" class="muted"></p>
+        <button id="retry-btn" type="button" class="btn btn--primary">Try another document</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Chat ===== -->
+  <button id="chat-fab" type="button" class="chat-fab" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Ask about this contract
+  </button>
+
+  <aside id="chat" class="chat" aria-label="Contract assistant" hidden>
+    <header class="chat__head">
+      <div>
+        <h2>Ask about this contract</h2>
+        <p class="muted small">Answers cite the risk report <span class="cite cite--c cite--static">#</span> and the contract text <span class="cite cite--d cite--static">D</span></p>
+      </div>
+      <div class="chat__head-actions">
+        <button type="button" id="chat-clear" class="icon-btn" title="New chat" aria-label="New chat">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button type="button" id="chat-close" class="icon-btn" title="Close" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="chat-messages" class="chat__messages" aria-live="polite">
+      <div id="chat-empty" class="chat__empty">
+        <p>Ask anything about the contract or the flagged clauses. For example:</p>
+        <div id="chat-starters" class="chat__starters"></div>
+      </div>
+    </div>
+
+    <form id="chat-form" class="chat__composer">
+      <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Ask a question…" aria-label="Your question"></textarea>
+      <button type="submit" id="chat-send" class="chat__send" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </form>
+    <p class="chat__disclaimer">AI answers can be wrong and are not legal advice. Check the cited sources.</p>
+  </aside>
+
+  <template id="clause-template">
+    <article class="clause">
+      <header class="clause__head">
+        <span class="clause__num"></span>
+        <span class="badge"></span>
+        <span class="clause__tags"></span>
+        <button type="button" class="clause__ask">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask about this
+        </button>
+      </header>
+      <blockquote class="clause__text"></blockquote>
+      <button type="button" class="clause__toggle link" hidden>Show full clause</button>
+      <div class="clause__section">
+        <h4>Why it's risky</h4>
+        <p class="clause__explanation"></p>
+      </div>
+      <div class="clause__section clause__section--rec">
+        <h4>Suggested negotiation</h4>
+        <p class="clause__recommendation"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+\section{Conclusions}
+
+The project set out to reduce the effort and expertise needed to review sponsorship contracts. A Legal Contracts Intelligence System based on Retrieval-Augmented Generation was designed, implemented and evaluated over two phases.
+
+\textbf{Phase 1} produced the core pipeline: multi-format ingestion, dense and sparse indexing, parallel hybrid retrieval with source-aware cross-encoder reranking, and structured LLM risk analysis that reports each clause once with its categories, severity, explanation and recommendation. On five CUAD agreements an analysis took about 47 seconds.
+
+\textbf{Phase 2} turned this pipeline into a complete application and measured its quality:
+
+\begin{enumerate}
+    \item \textbf{Fifteen risk categories.} Compliance, warranties, assignment, force majeure and post-termination were added, and the mixed dispute query was split. The new categories reached a mean Recall@15 of 1.00 and a mean Faithfulness of 0.99.
+    \item \textbf{Web frontend with real progress tracking.} Users upload a contract, follow a progress bar that advances with the actual pipeline stages, and explore the findings through counts, filters, search and clause cards.
+    \item \textbf{Interactive QnA assistant.} The assistant resolves clause references, rewrites follow-up questions, retrieves each referenced clause with its surrounding text, and cites every statement as either the AI's analysis [C] or the contract's own text [D]. It began answering after a median of 4.2 seconds and handled report, contract, mixed and follow-up questions and references to non-existent clauses.
+    \item \textbf{Evaluation framework.} A fifteen-case benchmark with Context Recall@15 (0.905), Faithfulness (0.944) and Category Precision (0.672), the last two computed with an LLM judge giving yes/no verdicts on individual claims.
+\end{enumerate}
+
+The evaluation showed that retrieval and grounding are the strongest parts of the system, while the assignment of clauses to categories is the weakest, together with the handling of risk types that are absent from a contract. These findings would not have been visible without the evaluation framework. Overall, the results show that hybrid retrieval, cross-encoder reranking and structured prompting can turn contract text into an explainable risk report, and that an assistant built on the same index can make this report understandable to non-experts while keeping every statement traceable to the contract.
+
+\section{Limitations and Future Work}
+
+The following limitations were observed, each with the extension that addresses it:
+
+\begin{itemize}
+    \item \textbf{Dependence on hosted services.} Rate-limited model calls are now retried and any category that still fails is reported, so a report is never silently incomplete. A long provider outage, however, still leaves categories unanalysed, analyses become slower under load, and database timeouts are not yet retried. Retrying database calls and moving to a paid or self-hosted model tier would address this.
+    \item \textbf{Missing protections are not reported.} The system flags clauses that exist but not protections that are absent, such as a force majeure clause. The prompt can be extended to state when a category has no matching clause and to list expected protections that are missing, which would also fix the negative benchmark case.
+    \item \textbf{Category confusion and run-to-run variation.} Clearer category definitions, examples of borderline clauses and a final reassignment step could improve category precision; averaging several runs would reduce the effect of LLM variation on the reported findings.
+    \item \textbf{Small benchmark.} The evaluation used one contract with 32 ground-truth clauses, and the assistant was tested on representative questions. The benchmark should be extended to more CUAD contracts, with a labelled question set for the assistant.
+    \item \textbf{Prototype deployment.} Jobs are held in the memory of one server process and the API has no authentication. A persistent job store, user accounts and per-user storage would allow multi-user use. Proposing revised clause wording and comparison against a preferred template are natural further extensions.
+\end{itemize}
+
+In closing, this work demonstrated that a carefully designed RAG pipeline provides a solid foundation for automated contract analysis, that the same foundation supports an assistant which explains its findings with traceable citations, and that the quality of such a system can be measured in a repeatable way. Systems of this kind can significantly reduce the manual effort in the early stages of contract review, while leaving the final decision to human reviewers.

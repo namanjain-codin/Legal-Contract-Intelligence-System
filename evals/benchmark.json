@@ -1,0 +1,183 @@
+[
+  {
+    "id": "tc_01_liability",
+    "category": "liability",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the indemnification, liability limitation, and insurance requirements?",
+    "ground_truth_contexts": [
+      "Article IX. INDEMNIFICATION. Each Party shall indemnify the other Party, its related entities, partners, agents, officers, directors, employees, attorneys, heirs, successors and assigns from and against any and all claims, losses, damages, judgments, settlements, costs and expenses (including reasonable attorneys' fees and expenses), and liabilities of every kind incurred as a result of: (i) any act or omission by the Party or its officers, directors, employees or agents; (ii) any use of the Party's Property, name, logo, web site, or other information, products or services provided by the Party in a manner contrary to the terms of this Agreement; (iii) the inaccuracy or breach of any of the covenants, representations and warranties made by the Party in this Agreement; and/or (iv) any infringement or alleged infringement by the Party... This indemnity shall require the payment of costs and expenses by the Party as they occur. This Article IX shall survive termination or expiration of this Agreement."
+    ],
+    "ground_truth": "The agreement contains a broad mutual indemnification clause covering all claims, damages, liabilities, and ongoing legal defense costs arising from acts/omissions, breach of warranties, or IP infringement. However, it lacks a monetary cap on liability, contains no exclusion for consequential damages, and specifies no mandatory insurance requirements."
+  },
+  {
+    "id": "tc_02_termination",
+    "category": "termination",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the termination and cancellation clauses, penalties, and conditions under which either party can exit?",
+    "ground_truth_contexts": [
+      "Article VII. TERM AND TERMINATION. Term. This Agreement will come into effect on the last date of signature of the Parties (the 'Effective Date') and will remain in effect until the termination of this Agreement upon final completion of the Brochure in accordance with Article V.B. provided that such final completion of the Brochure shall not be exceed ninety (90) calendar days from the Effective Date (the 'Term').",
+      "Article V.D. The Parties acknowledge and agree that GGGI/Host shall not be responsible for any costs incurred in connection with the Event."
+    ],
+    "ground_truth": "The agreement establishes a fixed 90-day term concluding upon final completion of the Event brochure, but lacks standard early termination clauses: there are no provisions for termination for convenience, termination for material breach, cure periods, or force majeure event cancellation, while GGGI is entirely exempted from event costs."
+  },
+  {
+    "id": "tc_03_payment",
+    "category": "payment",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the payment terms, fee structures, royalties, revenue sharing, and financial penalties?",
+    "ground_truth_contexts": [
+      "Article IV.C. GGGI/Host and Sponsor each hereby acknowledges and agrees that the Contribution made by the Sponsor to GGGI/Host under Article V is intended to cover all costs and expenses incurred by GGGI/Host in performing its activities for the Event, including accommodation and local transportation for GGGI/Host's personnel attending the Event with the exception of the members of GGGI/Host's board of directors (the 'Cost'), plus overhead costs in the amount of ten percent (10%) of the Cost (the 'Overhead').",
+      "Article V.A. For the avoidance of doubt, the Contribution shall not exceed Thirty Six Million Korean Won (KRW 36,000,000.00).",
+      "Article V.B. First Installment. The Sponsor shall pay GGGI/Host an advance payment in the amount of Two Million Korean Won (KRW 2,000,000.00) within fifteen (15) Business Days of the execution of this Agreement.",
+      "Article V.C. Second Installment... equivalent to the total amount of Contribution minus the First Installment."
+    ],
+    "ground_truth": "The Sponsor pays a total financial contribution capped at KRW 36,000,000, which covers all GGGI event costs, local transport, accommodation for GGGI personnel, plus a mandatory 10% overhead fee. Payment is divided into a KRW 2,000,000 advance within 15 business days, and the remaining balance within 5 business days following final brochure completion and invoice submission."
+  },
+  {
+    "id": "tc_04_ip",
+    "category": "ip",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the intellectual property rights, brand usage terms, and content approval requirements?",
+    "ground_truth_contexts": [
+      "Article VI.A. GGGI/Host is the sole owner of all right, title, and interest to GGGI/Host's logo, trademarks, trade names, and copyrighted information... GGGI/Host hereby grants to the Sponsor a limited, non-exclusive license to use Host Property for the sole purpose of promoting the Sponsor's sponsorship of the Event. The Sponsor agrees that it shall not use Host Property in a manner that states or implies that GGGI/Host endorses the Sponsor (or any of the Sponsor's products or services) or that is disparaging to GGGI/Host. It is understood that GGGI/Host retains the right to review and approve in advance all uses of the Host Property...",
+      "Article VI.C. Upon termination or expiration of this Agreement, all rights and privileges for use of the other Party's Property shall expire, and each Party shall immediately discontinue the use of such other Party's Property."
+    ],
+    "ground_truth": "Each party retains ownership of its intellectual property. The Sponsor receives a limited, non-exclusive license solely to promote the sponsorship, with mandatory advance approval by GGGI and an express restriction against implying GGGI endorses Sponsor's commercial products or services. All trademark and branding rights immediately terminate upon agreement expiration."
+  },
+  {
+    "id": "tc_05_dispute",
+    "category": "dispute",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the dispute resolution, governing law, jurisdiction, and arbitration clauses?",
+    "ground_truth_contexts": [
+      "Article XI.C. Dispute Resolution. (i) This Agreement shall be governed by and interpreted in accordance with the laws of the Republic of Korea, excluding application of any conflict of laws principles. Any dispute... shall be referred to and finally resolved by in accordance with the UNCITRAL Arbitration Rules as are presently in force, The number of arbitrators shall be one, to be jointly appointed by the Parties or, in case of disagreement between the Parties, by the Korean Commercial Arbitration Board... The place of arbitration will be Seoul, Republic of Korea and the arbitration language shall be English.",
+      "Article XI.E. No Waiver. Nothing in this Agreement shall in any way constitute or imply a waiver, renunciation, termination, or modification by GGGI/Host of any of its privileges, immunities or exemptions granted by any applicable convention or under international law or any applicable law."
+    ],
+    "ground_truth": "The agreement is governed by the laws of the Republic of Korea, with disputes submitted to binding UNCITRAL arbitration in Seoul in English before a single arbitrator appointed by the Korean Commercial Arbitration Board. Furthermore, GGGI explicitly preserves all international organization privileges and legal immunities, which protects it against ordinary judicial enforcement."
+  },
+  {
+    "id": "tc_06_exclusivity",
+    "category": "exclusivity",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the exclusivity restrictions, non-compete obligations, and limitations on working with competitors?",
+    "ground_truth_contexts": [
+      "Article II. EXCLUSIVITY. The GGGI/Host hereby grants to the Sponsor the exclusive right to sponsor the Event. The GGGI/Host shall identify and acknowledge the Sponsor as the sole, exclusive sponsor of the Event."
+    ],
+    "ground_truth": "GGGI grants Hanwha Q CELLS the exclusive right to sponsor the GGGI Energy Forum 2018, naming it the sole, exclusive sponsor. However, the exclusivity is narrowly confined to this specific event and contains no broader non-compete restrictions, meaning GGGI remains free to collaborate with competing solar and energy companies on all other initiatives."
+  },
+  {
+    "id": "tc_07_confidentiality",
+    "category": "confidentiality",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the confidentiality, non-disclosure, and data protection obligations?",
+    "ground_truth_contexts": [
+      "Article III.B. Confidentiality. (i) 'Confidential Information' is all information that is marked as such and all other information which a reasonable person would consider to be confidential... Each Party shall use and reproduce Confidential Information of the other Party only for the purposes of this Agreement... (ii) Neither Party shall make any public announcement regarding this Agreement or the Event without the prior written consent of the other Party. (iii) Notwithstanding anything to the contrary herein, a Party may disclose Confidential Information to the extent required by law, court proceedings, stock exchange regulations or if applicable, its disclosure policy..."
+    ],
+    "ground_truth": "The agreement establishes mutual confidentiality and prohibits unilateral public announcements without prior written consent. However, it incorporates an external GGGI Disclosure Policy that permits disclosures under GGGI rules, creating an asymmetry since GGGI may unilaterally update its disclosure policy upon written notice."
+  },
+  {
+    "id": "tc_08_performance",
+    "category": "performance",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the performance obligations, deliverables, milestones, and consequences of non-performance?",
+    "ground_truth_contexts": [
+      "Article IV.A. During the Term of this Agreement, the Sponsor shall perform the following: Pay to the GGGI/Host the Cost... and Overhead; Appoint, in consultation with the GGGI/Host, the keynote speaker; Select a logo design and branding company...; Select accommodations...; Provide necessary information, content and materials... provided, however, that all uses of such information, content and materials shall be determined by the GGGI/Host in its sole reasonable discretion...",
+      "Article IV.B. During the Term of this Agreement, the GGGI/Host shall plan and coordinate the Event... Create and finalize the brochure of the Event ('Brochure') after the Event, which shall be deemed completed upon review and written confirmation by the Sponsor."
+    ],
+    "ground_truth": "Performance deliverables are divided: Sponsor funds the event, selects branding and accommodations, and provides materials, while GGGI coordinates the event, engages vendors, and produces program materials. Key risks include GGGI having sole reasonable discretion over all uses of Sponsor's content, and a lack of specific remedies or liquidated damages if either party fails to meet milestone dates."
+  },
+  {
+    "id": "tc_09_renewal",
+    "category": "renewal",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the renewal, auto-renewal, and amendment terms and conditions?",
+    "ground_truth_contexts": [
+      "Article VII.A. Term. This Agreement will come into effect on the last date of signature... and will remain in effect until the termination of this Agreement upon final completion of the Brochure... not be exceed ninety (90) calendar days from the Effective Date.",
+      "Article XI.G. Amendment. This Agreement may only be modified, altered or amended by a writing signed by both Parties."
+    ],
+    "ground_truth": "The agreement contains a strict 90-day fixed term with no renewal, auto-renewal, or extension mechanisms. Modifications require mutual written agreement. A significant risk for the Sponsor is the absence of any Right of First Refusal or priority renewal clause to sponsor subsequent annual editions of the Energy Forum."
+  },
+  {
+    "id": "tc_10_morality",
+    "category": "morality",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the morality clauses, reputation protection terms, and grounds for immediate termination?",
+    "ground_truth_contexts": [
+      "Article IV.E. The Sponsor covenants and warrants... (iii) no offer, gift, payment or consideration of benefit of any kind was or will be, either directly or indirectly, accepted by it or by its representative(s) as an inducement or reward for the selection or award of any of the contracts.",
+      "Article IV.F. The Sponsor represents and warrants to GGGI/Host that as of the Effective Date: (i) to the best of its knowledge, there is no action, proceeding or investigation pending... (ii) to the best of its knowledge, the Sponsor is not engaged in money laundering, corruption, the provision of financial or related facilities in support of terrorist persons... nor is the Sponsor in violation of core international labor standards such as child labor or other forms of forced labor...",
+      "Article VI.A. The Sponsor agrees that it shall not use Host Property in a manner that states or implies that GGGI/Host endorses the Sponsor... or that is disparaging to GGGI/Host."
+    ],
+    "ground_truth": "The agreement imposes strict compliance, anti-corruption, anti-money laundering, non-disparagement, and labor standards warranties solely on the Sponsor. It contains no reciprocal morality commitments by GGGI, nor does it provide the Sponsor with an immediate termination right if GGGI's public standing or international conduct becomes controversial."
+  },
+  {
+    "id": "tc_11_compliance",
+    "category": "compliance",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the anti-bribery, anti-corruption, sanctions, procurement, and regulatory compliance obligations?",
+    "ground_truth_contexts": [
+      "The procurement of goods, works and services in connection with activities to be undertaken in relation to this Agreement that are paid for out of the Contribution shall not be required to comply with the GGGI/Host’s Rules for the Procurement of Goods, Works and Firm Services for the Global Green Growth Institute (the “Procurement Rules”). ... The Sponsor covenants and warrants to GGGI/Host in connection with (1) the selection of a logo design and branding company for designing the venue and (2) the selection of the accommodations for persons, with the exception of the members of GGGI/Host’s board of directors, attending the Event whose accommodations are to be paid out of the Contribution that: (i) each selection process was or will be undertaken in accordance with established commercial practices; (ii) any transactions between itself and any holding, subsidiary or other Affiliate (as hereinafter defined) are or will be entered into in the ordinary course of business as commercial arms-length transactions; and (iii) no offer, gift, payment or consideration of benefit of any kind was or will be, either directly or indirectly, accepted by it or by its representative(s) as an inducement or reward for the selection or award of any of the contracts.",
+      "to the best of its knowledge, the Sponsor is not engaged in money laundering, corruption, the provision of financial or related facilities in support of terrorist persons (artificial or natural) nor is the Sponsor in violation of core international labor standards such as child labor or other forms of forced labor which is material for the transaction contemplated hereunder",
+      "Warranties. Each Party covenants, warrants and represents that it shall comply with all laws and regulations applicable to it in the performance of its obligations hereunder, and that it shall exercise due care and act in good faith at all times in the performance of its obligations hereunder."
+    ],
+    "ground_truth": "Procurement funded by the Contribution is exempt from GGGI's Procurement Rules; instead the Sponsor covenants that its venue-branding and accommodation selections follow commercial practice, are arm's-length with Affiliates, and involve no gifts or inducements. The Sponsor also warrants it is not engaged in money laundering, corruption, terrorist financing or forced/child labour, and both Parties warrant compliance with all applicable laws."
+  },
+  {
+    "id": "tc_12_warranties",
+    "category": "warranties",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the representations, warranties, disclaimers, and consequences of a breach of warranty?",
+    "ground_truth_contexts": [
+      "GGGI/Host represents and warrants that it has not previously disposed of any of the rights herein granted to the Sponsor to be the exclusive sponsor of the Event and that there are no rights outstanding which would diminish, encumber or impair the full enjoyment or exercise of the exclusive sponsorship rights herein granted to the Sponsor in relation to the Event. The Host Property does not and will not, during the pendency and Term of this Agreement, violate or infringe upon any patent, copyright, literary, privacy, publicity, trademark, service mark, or any other personal or property right of any third party.",
+      "The Sponsor represents and warrants that it has not previously disposed of any of the rights herein granted to GGGI/Host nor previously granted any rights adverse thereto or inconsistent therewith; that there are no rights outstanding which would diminish, encumber or impair the full enjoyment or exercise of the rights herein granted to GGGI/Host. The Sponsor Property does not and will not, during the pendency and Term of this Agreement, violate or infringe upon any patent, copyright, literary, privacy, publicity, trademark, service mark, or any other personal or property right of any third party",
+      "The Sponsor represents and warrants to GGGI/Host that as of the Effective Date: (i) to the best of its knowledge, there is no action, proceeding or investigation pending or threatened against or involving the Sponsor which alleges the violation of any laws and which is material for the transaction contemplated hereunder; and"
+    ],
+    "ground_truth": "Each Party warrants it has not previously disposed of the rights it grants and that its Property does not infringe third-party rights. The Sponsor further warrants, only 'to the best of its knowledge', that no material legal action is pending against it. Breach of these warranties is covered by the mutual indemnity in Article IX."
+  },
+  {
+    "id": "tc_13_assignment",
+    "category": "assignment",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the assignment, sub-licensing, change of control, and transfer of rights restrictions?",
+    "ground_truth_contexts": [
+      "Assignment This Agreement may not be assigned without prior written consent of the other Party; provided however, that the Sponsor may assign, transfer or sub-license this Agreement or the rights granted hereunder to an Affiliate by providing a written notice to GGGI/. In the event of any assignment by the Sponsor to an Affiliate pursuant to this clause, the Sponsor hereby guarantees full compliance by such Affiliate with the terms of this Agreement.",
+      "The Sponsor hereby grants to GGGI/Host a limited, non- exclusive, non-transferable, non-assignable, non-sublicensable, and revocable license to use certain of the Sponsor’s intellectual property, including names, trademarks, and copyrights (collectively, “Sponsor Property”), solely in connection with the Event.",
+      "Binding Effect. This Agreement shall bind the Parties, their respective heirs, personal representatives, successors and assigns."
+    ],
+    "ground_truth": "Assignment requires the other Party's prior written consent, except that the Sponsor may assign, transfer or sub-license to an Affiliate (entities with more than 50% common control) by written notice only, while guaranteeing the Affiliate's compliance. GGGI/Host's licence to Sponsor Property is non-transferable and non-sublicensable, and the Agreement binds successors and assigns."
+  },
+  {
+    "id": "tc_14_force_majeure",
+    "category": "force_majeure",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What are the force majeure, event cancellation, postponement, refund, and make-good provisions?",
+    "ground_truth_contexts": [],
+    "ground_truth": "The Agreement contains no force majeure, event cancellation, postponement, refund or make-good provision. If the Event is cancelled or disrupted, the Sponsor has no contractual right to a refund or substitute benefits for the Contribution already paid."
+  },
+  {
+    "id": "tc_15_post_termination",
+    "category": "post_termination",
+    "document_path": "documents/gggi_hanwha_sponsorship_agreement.pdf",
+    "document_id": "gggi_hanwha_sponsorship_agreement-de67cd33",
+    "query": "What obligations survive termination, including removal of branding, sell-off periods, return of materials, and continued use of marks?",
+    "ground_truth_contexts": [
+      "Upon termination or expiration of this Agreement, all rights and privileges for use of the other Party’s (Host or Sponsor) Property shall expire, and each Party shall immediately discontinue the use of such other Party’s (Host or Sponsor) Property.",
+      "This indemnity shall require the payment of costs and expenses by the Party as they occur. This Article IX shall survive termination or expiration of this Agreement.",
+      "The resulting award shall be final and binding on the Parties and shall be in lieu of any other remedy. The provisions of this clause shall survive the expiration or termination of this Agreement."
+    ],
+    "ground_truth": "On termination or expiry, each Party's right to use the other's Property ends and use must stop immediately, with no sell-off or wind-down period. The mutual indemnity (Article IX) and the arbitration clause survive termination or expiry."
+  }
+]

@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+.claude/
+.vscode/
+
+# Deployment & diagnostics (local-only)
+Dockerfile
+Procfile
+diag_*.py
+smoke_test_*.py
+worker.py.bak

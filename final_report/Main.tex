@@ -1,0 +1,134 @@
+\documentclass[a4paper, 11pt, oneside]{Dissertation}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  % Times clone (XeTeX / Tectonic), referenced by file name
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+  \setmonofont{texgyrecursor}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.95]
+\else
+  \usepackage{times}               % pdfLaTeX (e.g. Overleaf)
+\fi
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage[english]{babel}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{array}
+\usepackage{float}
+
+\lstdefinestyle{DOS}
+{
+    backgroundcolor=\color{white},
+    basicstyle=\scriptsize\color{black}\ttfamily
+}
+\lstdefinestyle{prompt}
+{
+    basicstyle=\scriptsize\ttfamily,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    keepspaces=true
+}
+
+\makeatletter
+\def\BState{\State\hskip-\ALG@thistlm}
+\makeatother
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\graphicspath{{Figures/}{./}}
+
+% ---- Diagram styles (shared by all TikZ figures) ----
+\definecolor{cIn}{HTML}{E8EAFB}
+\definecolor{cApi}{HTML}{E3F6E3}
+\definecolor{cProc}{HTML}{FFF4D6}
+\definecolor{cStore}{HTML}{E3F3FB}
+\definecolor{cRet}{HTML}{FBE6EF}
+\definecolor{cLLM}{HTML}{FDE3E3}
+\definecolor{cNew}{HTML}{FFE9CC}
+\definecolor{cNewBorder}{HTML}{D9822B}
+\tikzset{
+  box/.style={draw, rounded corners=3pt, align=center, font=\scriptsize, minimum height=7mm, inner sep=3pt},
+  newbox/.style={box, draw=cNewBorder, very thick},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  darr/.style={-{Stealth[length=2.2mm]}, thick, dashed},
+  lbl/.style={font=\scriptsize\bfseries, align=center},
+  note/.style={font=\tiny, text=black!65, align=center}
+}
+
+\long\def\symbolfootnote[#1]#2{\begingroup%
+\def\thefootnote{\fnsymbol{footnote}}\footnote[#1]{#2}\endgroup}
+\renewcommand{\baselinestretch}{1.2}
+\onecolumn
+
+%% ----------------------------------------------------------------
+\begin{document}
+\sloppy
+\pagenumbering{roman}
+
+\input{./AuxPages/title1.tex}
+\input{AuxPages/Copyright.tex}
+\input{AuxPages/certificate.tex}
+
+\chapter*{Acknowledgments}
+\label{ch:ack}
+\input{AuxPages/acknowledgements.tex}
+
+\chapter*{Abstract}
+\label{ch:abstract}
+\input{AuxPages/abstract.tex}
+
+\pagestyle{fancy}
+\tableofcontents
+\listoffigures
+\listoftables
+\newpage
+
+%% ----------------------------------------------------------------
+\mainmatter
+
+\chapter{Introduction}
+\label{ch:intro}
+\lhead{ \emph{chapter: 01}}
+\input{Chapters/Chapter1.tex}
+
+\chapter{Literature Review}
+\label{ch:literature}
+\lhead{ \emph{chapter: 02}}
+\input{Chapters/Chapter2.tex}
+
+\chapter{Proposed Work}
+\label{ch:new}
+\lhead{ \emph{chapter: 03}}
+\input{Chapters/Chapter3.tex}
+
+\chapter{Simulation and Results}
+\label{ch:result}
+\lhead{ \emph{chapter: 04}}
+\input{Chapters/Chapter4.tex}
+
+\chapter{Conclusions and Future Work}
+\label{ch:conclude}
+\lhead{ \emph{chapter: 05}}
+\input{Chapters/conclusion.tex}
+
+%% ----------------------------------------------------------------
+\addtotoc{Bibliography}
+\addtocontents{Bibliography}{\vspace{2em}}
+\newpage
+\lhead{ \emph{Bibliography}}
+\small{\bibliography{references}{}}
+\bibliographystyle{ieeetr}
+
+\end{document}

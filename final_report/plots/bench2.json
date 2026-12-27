@@ -1,0 +1,1322 @@
+{
+  "analysis": [
+    {
+      "fresh": true,
+      "total_s": 80.71,
+      "index_s": 21.54,
+      "stage_first_seen": {
+        "extract": 0.0,
+        "index": 6.85,
+        "embed": 8.87,
+        "store": 14.72,
+        "retrieve": 21.54,
+        "analyze": 51.0
+      },
+      "chunks": 39,
+      "log_timings": {
+        "Split text into 39 chunks": 0.0,
+        "Built inverted keyword index": 2.02,
+        "Generated dense embeddings": 7.87,
+        "Inserted all chunks into Astra DB": 14.67,
+        "Legal risk retrieval complete": 29.47,
+        "Legal risk LLM analysis complete": 59.17
+      },
+      "llm_call_s": [
+        6.34,
+        6.45,
+        6.63,
+        6.68,
+        8.82,
+        11.02,
+        12.11,
+        14.97,
+        18.4,
+        18.54,
+        18.74,
+        19.22,
+        21.06,
+        27.34,
+        29.63
+      ],
+      "rerank_batch_s": [
+        3.31,
+        1.12,
+        0.98,
+        1.08,
+        0.99,
+        1.02,
+        1.06,
+        0.99,
+        0.96,
+        0.96,
+        1.22,
+        2.01,
+        1.53,
+        1.11,
+        1.09
+      ],
+      "retrieval": [
+        [
+          30,
+          13,
+          29
+        ],
+        [
+          30,
+          1,
+          29
+        ],
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          11,
+          29
+        ],
+        [
+          30,
+          7,
+          30
+        ],
+        [
+          30,
+          4,
+          29
+        ],
+        [
+          30,
+          17,
+          31
+        ],
+        [
+          30,
+          8,
+          29
+        ],
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          2,
+          30
+        ],
+        [
+          30,
+          10,
+          30
+        ],
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          23,
+          30
+        ],
+        [
+          30,
+          17,
+          32
+        ],
+        [
+          30,
+          19,
+          29
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 42,
+      "levels": {
+        "high": 20,
+        "medium": 18,
+        "low": 4
+      },
+      "cats_per_clause": [
+        5,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 2,
+        "exclusivity": 1,
+        "liability": 3,
+        "ip": 4,
+        "payment": 6,
+        "performance": 5,
+        "dispute": 1,
+        "confidentiality": 5,
+        "renewal": 2,
+        "morality": 4,
+        "compliance": 5,
+        "warranties": 7,
+        "assignment": 4,
+        "force_majeure": 6,
+        "post_termination": 1
+      },
+      "doc": "GGGI-Hanwha"
+    },
+    {
+      "fresh": false,
+      "total_s": 49.77,
+      "index_s": 0.0,
+      "stage_first_seen": {
+        "retrieve": 0.02,
+        "analyze": 26.04
+      },
+      "chunks": null,
+      "log_timings": {
+        "Legal risk retrieval complete": 26.03,
+        "Legal risk LLM analysis complete": 49.75
+      },
+      "llm_call_s": [
+        4.88,
+        6.14,
+        7.35,
+        7.68,
+        9.13,
+        9.38,
+        10.29,
+        10.6,
+        11.37,
+        15.32,
+        15.37,
+        16.12,
+        19.6,
+        20.9,
+        23.7
+      ],
+      "rerank_batch_s": [
+        1.48,
+        0.98,
+        0.98,
+        1.04,
+        1.0,
+        0.98,
+        0.95,
+        0.99,
+        0.96,
+        1.01,
+        1.3,
+        1.14,
+        1.15,
+        1.03,
+        1.05
+      ],
+      "retrieval": [
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          13,
+          29
+        ],
+        [
+          30,
+          11,
+          29
+        ],
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          1,
+          29
+        ],
+        [
+          30,
+          17,
+          31
+        ],
+        [
+          30,
+          4,
+          29
+        ],
+        [
+          30,
+          6,
+          29
+        ],
+        [
+          30,
+          8,
+          29
+        ],
+        [
+          30,
+          7,
+          30
+        ],
+        [
+          30,
+          10,
+          30
+        ],
+        [
+          30,
+          17,
+          32
+        ],
+        [
+          30,
+          2,
+          30
+        ],
+        [
+          30,
+          23,
+          30
+        ],
+        [
+          30,
+          19,
+          29
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 45,
+      "levels": {
+        "high": 24,
+        "medium": 17,
+        "low": 4
+      },
+      "cats_per_clause": [
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 2,
+        "exclusivity": 2,
+        "liability": 4,
+        "ip": 5,
+        "payment": 6,
+        "performance": 5,
+        "dispute": 1,
+        "confidentiality": 6,
+        "renewal": 2,
+        "morality": 2,
+        "compliance": 5,
+        "warranties": 4,
+        "assignment": 5,
+        "force_majeure": 6,
+        "post_termination": 1
+      },
+      "doc": "GGGI-Hanwha"
+    },
+    {
+      "fresh": true,
+      "total_s": 18.77,
+      "index_s": 4.49,
+      "stage_first_seen": {
+        "extract": 0.0,
+        "index": 0.37,
+        "embed": 1.43,
+        "store": 1.96,
+        "retrieve": 4.49,
+        "analyze": 8.94
+      },
+      "chunks": 9,
+      "log_timings": {
+        "Split text into 9 chunks": 0.01,
+        "Built inverted keyword index": 1.08,
+        "Generated dense embeddings": 1.61,
+        "Inserted all chunks into Astra DB": 4.13,
+        "Legal risk retrieval complete": 4.45,
+        "Legal risk LLM analysis complete": 14.28
+      },
+      "llm_call_s": [
+        2.35,
+        3.0,
+        3.02,
+        3.1,
+        3.18,
+        4.48,
+        4.62,
+        5.95,
+        6.03,
+        6.05,
+        6.14,
+        6.56,
+        7.27,
+        9.75,
+        9.82
+      ],
+      "rerank_batch_s": [],
+      "retrieval": [
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          0,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          6,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 15,
+      "levels": {
+        "high": 6,
+        "medium": 8,
+        "low": 1
+      },
+      "cats_per_clause": [
+        5,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 2,
+        "exclusivity": 1,
+        "liability": 2,
+        "ip": 2,
+        "payment": 1,
+        "performance": 3,
+        "dispute": 1,
+        "confidentiality": 1,
+        "renewal": 1,
+        "morality": 2,
+        "compliance": 2,
+        "warranties": 3,
+        "assignment": 1,
+        "force_majeure": 1,
+        "post_termination": 2
+      },
+      "doc": "University sample"
+    },
+    {
+      "fresh": false,
+      "total_s": 58.47,
+      "index_s": 0.0,
+      "stage_first_seen": {
+        "retrieve": 0.0,
+        "analyze": 7.41
+      },
+      "chunks": null,
+      "log_timings": {
+        "Legal risk retrieval complete": 7.4,
+        "Legal risk LLM analysis complete": 58.47
+      },
+      "llm_call_s": [
+        2.06,
+        2.47,
+        2.77,
+        2.82,
+        3.82,
+        4.45,
+        5.42,
+        6.04,
+        7.08,
+        7.35,
+        7.74,
+        8.93,
+        19.28,
+        35.97,
+        51.05
+      ],
+      "rerank_batch_s": [],
+      "retrieval": [
+        [
+          9,
+          5,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          0,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          6,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 12,
+      "levels": {
+        "high": 4,
+        "medium": 6,
+        "low": 2
+      },
+      "cats_per_clause": [
+        4,
+        2,
+        4,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 1,
+        "exclusivity": 1,
+        "liability": 2,
+        "ip": 2,
+        "payment": 1,
+        "performance": 2,
+        "dispute": 1,
+        "confidentiality": 1,
+        "renewal": 1,
+        "morality": 2,
+        "compliance": 2,
+        "warranties": 3,
+        "assignment": 1,
+        "force_majeure": 1,
+        "post_termination": 1
+      },
+      "doc": "University sample"
+    },
+    {
+      "fresh": true,
+      "total_s": 23.58,
+      "index_s": 5.01,
+      "stage_first_seen": {
+        "extract": 0.0,
+        "index": 0.36,
+        "embed": 2.09,
+        "store": 3.28,
+        "retrieve": 5.01,
+        "analyze": 10.46
+      },
+      "chunks": 9,
+      "log_timings": {
+        "Split text into 9 chunks": 0.0,
+        "Built inverted keyword index": 1.73,
+        "Generated dense embeddings": 2.93,
+        "Inserted all chunks into Astra DB": 4.64,
+        "Legal risk retrieval complete": 5.45,
+        "Legal risk LLM analysis complete": 18.57
+      },
+      "llm_call_s": [
+        2.23,
+        2.44,
+        2.61,
+        2.98,
+        3.08,
+        3.4,
+        3.61,
+        4.73,
+        6.23,
+        6.57,
+        7.17,
+        8.69,
+        8.73,
+        9.21,
+        13.11
+      ],
+      "rerank_batch_s": [],
+      "retrieval": [
+        [
+          9,
+          5,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          0,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          6,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 15,
+      "levels": {
+        "high": 4,
+        "medium": 6,
+        "low": 5
+      },
+      "cats_per_clause": [
+        3,
+        2,
+        4,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 1,
+        "exclusivity": 1,
+        "liability": 2,
+        "ip": 3,
+        "payment": 1,
+        "performance": 2,
+        "dispute": 1,
+        "confidentiality": 1,
+        "renewal": 1,
+        "morality": 2,
+        "compliance": 2,
+        "warranties": 3,
+        "assignment": 1,
+        "force_majeure": 1,
+        "post_termination": 1
+      },
+      "doc": "Sponsorship agreement"
+    },
+    {
+      "fresh": false,
+      "total_s": 19.03,
+      "index_s": 0.0,
+      "stage_first_seen": {
+        "retrieve": 0.0,
+        "analyze": 4.63
+      },
+      "chunks": null,
+      "log_timings": {
+        "Legal risk retrieval complete": 4.63,
+        "Legal risk LLM analysis complete": 19.02
+      },
+      "llm_call_s": [
+        2.2,
+        2.38,
+        2.6,
+        2.63,
+        2.84,
+        3.48,
+        4.19,
+        4.41,
+        5.74,
+        6.82,
+        7.91,
+        9.47,
+        11.25,
+        12.39,
+        14.38
+      ],
+      "rerank_batch_s": [],
+      "retrieval": [
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          0,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          9,
+          2,
+          9
+        ],
+        [
+          9,
+          6,
+          9
+        ],
+        [
+          9,
+          5,
+          9
+        ]
+      ],
+      "errors_429": 0,
+      "errors_other": 0,
+      "n_clauses": 14,
+      "levels": {
+        "high": 4,
+        "medium": 9,
+        "low": 1
+      },
+      "cats_per_clause": [
+        6,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "category_counts": {
+        "termination": 1,
+        "exclusivity": 2,
+        "liability": 2,
+        "ip": 3,
+        "payment": 1,
+        "performance": 2,
+        "dispute": 1,
+        "confidentiality": 1,
+        "renewal": 1,
+        "morality": 2,
+        "compliance": 3,
+        "warranties": 3,
+        "assignment": 1,
+        "force_majeure": 1,
+        "post_termination": 1
+      },
+      "doc": "Sponsorship agreement"
+    }
+  ],
+  "chat": [
+    {
+      "type": "report",
+      "question": "Why is clause 2 high risk and what should I negotiate?",
+      "first_token_s": 21.82,
+      "total_s": 24.89,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.02,
+        "Searching the contract\u2026": 1.07,
+        "sources": 21.03,
+        "Writing the answer\u2026": 21.03
+      },
+      "search_query": "Contractor indemnification and defense obligations to University",
+      "referenced": [
+        2
+      ],
+      "excerpts": 8,
+      "clause_excerpts": 3,
+      "c_cites": 2,
+      "d_cites": 1,
+      "tags_removed": 0,
+      "answer": "Based on the risk report, **clause 2 [C2]** is flagged as **HIGH risk** because it contains an overly broad indemnification clause that is one-sided and potentially unlimited in exposure.\n\n### Why it's risky:\n- **Unlimited liability**: The clause requires Contractor to indemnify the University for *all* losses, expenses, damages, and liabilities arising from the agreement, with **no cap** on the amount.\n- **No carve-outs**: It doesn\u2019t exclude key scenarios like **gross negligence** or **willful misconduct**, which are typically excluded in balanced agreements.\n- **Overly broad scope**: It covers not just Contractor\u2019s actions, but also those of its employees, sub-suppliers, and anyone under its control, increasing exposure.\n\n### What to negotiate:\nAccording to the risk report [C2], you should:\n- **Add a liability cap** (e.g., the total contract value or a reasonable multiple).\n- **Carve out gross negligence and willful misconduct** from the indemnity obligation.\n- **Limit indemnification** to claims arising from Contractor\u2019s **negligent acts or omissions only**.\n\nLet me know if you want to see the exact wording of the clause in the contract [D2] or discuss how to phrase these changes."
+    },
+    {
+      "type": "report",
+      "question": "Explain clause #1 in simple terms.",
+      "first_token_s": 4.56,
+      "total_s": 8.24,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 1.0,
+        "sources": 4.07,
+        "Writing the answer\u2026": 4.07
+      },
+      "search_query": "termination, warranties, force_majeure, post_termination obligations of Contractor",
+      "referenced": [
+        1
+      ],
+      "excerpts": 8,
+      "clause_excerpts": 3,
+      "c_cites": 1,
+      "d_cites": 0,
+      "tags_removed": 0,
+      "answer": "**Clause #1 in simple terms:**\n\nThis clause says that if the University cancels or terminates any event covered by the sponsorship agreement, the Contractor (the sponsor) must immediately refund the money they were supposed to receive for that sponsorship.\n\n**Why this is risky [C1]:**\n\nThe risk is that this gives the University **unilateral power** - they can cancel an event and demand their money back from the Contractor, but the Contractor doesn't have the same right to cancel and get their money back. There's no balance:\n\n- University can cancel \u2192 Contractor must refund\n- Contractor can't cancel \u2192 No clear right to refund\n\nThis creates a one-sided financial risk for the Contractor, who could lose sponsorship money if the University cancels the event, without having any corresponding ability to walk away from the agreement if needed."
+    },
+    {
+      "type": "report",
+      "question": "Which three clauses should I negotiate first?",
+      "first_token_s": 2.72,
+      "total_s": 7.83,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 2.01,
+        "Writing the answer\u2026": 2.01
+      },
+      "search_query": "Which three clauses should I negotiate first?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 3,
+      "d_cites": 0,
+      "tags_removed": 0,
+      "answer": "Based on the risk report, I'd recommend prioritizing these three clauses for negotiation:\n\n## 1. [C2] - Indemnification (HIGH risk)\nThis is the most critical clause to negotiate first because it creates **unlimited financial exposure** for your company. The clause requires Contractor to indemnify the University for \"all losses, expenses, damages, and liabilities of any kind\" without any cap, carve-outs for gross negligence, or limitations on scope.\n\n**Key negotiation points:**\n- Add a liability cap (e.g., contract value or reasonable multiple)\n- Carve out gross negligence and willful misconduct\n- Limit indemnification to claims arising from Contractor's negligent acts only\n\n## 2. [C1] - Termination/Refund (HIGH risk)\nThis clause gives the University **unilateral cancellation rights** with no reciprocal termination rights for Contractor. If the University cancels an event, Contractor must refund the entire payment without any ability to exit the agreement or negotiate terms.\n\n**Key negotiation points:**\n- Add reciprocal termination rights for Contractor\n- Specify conditions under which either party may cancel\n- Establish mutual termination process with defined notice periods\n\n## 3. [C7] - Payment Amount (MEDIUM risk)\nWhile not as severe as the first two, this clause has a **blank payment amount** ($_________), creating fundamental uncertainty about the financial terms. You can't properly assess the value or risk of the agreement without knowing the actual payment amount.\n\n**Key negotiation points:**\n- Specify the exact payment amount\n- Clarify conditions and timeline for refunds\n- Define what constitutes \"related sponsorship payment\"\n\nThese three clauses address the most significant financial risks: unlimited liability exposure, unilateral cancellation with no recourse, and fundamental uncertainty about payment terms. Negotiating these first will give you the clearest picture of your actual risk and value in the agreement."
+    },
+    {
+      "type": "report",
+      "question": "Summarise the main risks in plain English.",
+      "first_token_s": 5.55,
+      "total_s": 10.37,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 4.72,
+        "Writing the answer\u2026": 4.72
+      },
+      "search_query": "Summarise the main risks in plain English.",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 10,
+      "d_cites": 0,
+      "tags_removed": 0,
+      "answer": "Based on the risk report, here are the main risks in plain English:\n\n## **Top 3 Most Serious Risks**\n\n**1. Unfair Cancellation Rights [C1]**\n- The University can cancel an event and demand you refund all money, but you have no right to cancel or get refunds back\n- This creates one-sided financial risk for you\n\n**2. Unlimited Financial Liability [C2][C4]**\n- You could be on the hook for any and all losses, damages, or legal costs arising from the agreement\n- No cap on how much you might have to pay\n- No protection for things like gross negligence or circumstances beyond your control\n\n**3. Vague Payment Terms [C7]**\n- The actual payment amount is left blank ($_________)\n- It's unclear what triggers the refund obligation or how long you have to pay it back\n\n## **Other Significant Concerns**\n\n**Marketing Restrictions [C3][C6]**\n- You can't use the University's name in marketing without their approval\n- They can delay or deny approval indefinitely with no timeline specified\n\n**Settlement Control [C5]**\n- You'd control defending and settling any claims, but the University only gets to \"participate\" and can't block settlements that might hurt them\n\n**Compliance Requirements [C9][C10]**\n- Sponsorships over $4,999 require special procurement processes\n- You must follow specific documentation procedures\n\n**Missing Dispute Resolution [C12]**\n- No clear process for resolving disagreements about where or how disputes would be handled\n\nThe contract appears to heavily favor the University's interests while exposing you to significant financial and legal risks."
+    },
+    {
+      "type": "document",
+      "question": "What is the governing law of this agreement?",
+      "first_token_s": 3.62,
+      "total_s": 4.83,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 2.77,
+        "Writing the answer\u2026": 2.77
+      },
+      "search_query": "What is the governing law of this agreement?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 1,
+      "d_cites": 1,
+      "tags_removed": 0,
+      "answer": "The governing law of this agreement is **California law**.\n\nThis is stated in clause [C12] from the risk report, which identifies: \"9. Governing Law. This agreement shall be construed pursuant to California law.\"\n\nThe same provision appears in the contract excerpts as [D3]: \"9. Governing Law. This agreement shall be construed pursuant to California law.\""
+    },
+    {
+      "type": "document",
+      "question": "How are notices supposed to be delivered under this agreement?",
+      "first_token_s": 3.14,
+      "total_s": 5.9,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 2.55,
+        "Writing the answer\u2026": 2.56
+      },
+      "search_query": "How are notices supposed to be delivered under this agreement?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 0,
+      "d_cites": 1,
+      "tags_removed": 0,
+      "answer": "Based on the contract excerpts, notices are to be delivered to a specific address:\n\n**Notice Address:**\n```\nUNIVERSITY\nBusiness & Revenue Contracts\nUniversity of California, Davis\n260 Cousteau Place, Suite 150\nDavis, CA 95618\n```\n\nThis is specified in clause 8 of the agreement [D2]. The clause states: \"Any notice, request, or inquiry regarding the provisions of this agreement, its termination, or similar matters shall be directed to the appropriate party at the following address:\" followed by the University's address above.\n\nThe contract excerpts don't specify alternative delivery methods (like email or fax), so the physical address appears to be the designated method for delivering notices under this agreement."
+    },
+    {
+      "type": "document",
+      "question": "Who owns the intellectual property created under this agreement?",
+      "first_token_s": 3.58,
+      "total_s": 5.85,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 2.64,
+        "Writing the answer\u2026": 2.64
+      },
+      "search_query": "Who owns the intellectual property created under this agreement?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 0,
+      "d_cites": 2,
+      "tags_removed": 0,
+      "answer": "I couldn't find any provision in the contract excerpts or risk report that addresses intellectual property ownership created under this agreement.\n\nThe contract excerpts I searched ([D1] through [D8]) cover:\n- Sponsorship terms and event details\n- Payment amounts (left blank)\n- Refund obligations\n- Indemnification clauses\n- Use of University's name\n- Amendment procedures\n- Governing law (California)\n- Procurement procedures for sponsorships over $4,999\n\nHowever, there is no clause specifying who owns intellectual property rights to anything created, developed, or produced under this sponsorship agreement. This is a significant gap in the contract terms that should be addressed during negotiation."
+    },
+    {
+      "type": "document",
+      "question": "When does this agreement start and how long does it last?",
+      "first_token_s": 3.92,
+      "total_s": 6.97,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 3.22,
+        "Writing the answer\u2026": 3.22
+      },
+      "search_query": "When does this agreement start and how long does it last?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 0,
+      "d_cites": 5,
+      "tags_removed": 0,
+      "answer": "I couldn't find information about when this agreement starts or how long it lasts in the sections I searched.\n\nThe contract excerpts I have access to show:\n- [D6] The agreement begins with \"THIS SPONSORSHIP AGREEMENT is made as of the date of the last signature below\"\n- [D4] There's a signature block with a \"Date:\" field\n- [D8] The agreement references an event to be held at a specific location\n\nHowever, none of these passages contain:\n- The actual start date of the agreement\n- The duration or term length of the agreement\n- Any expiration or termination date\n\nThe agreement appears to be tied to a specific event (as shown in [D6] and [D8]), but the excerpts don't specify when that event occurs or how long the agreement remains in effect. You would need to review the complete contract document to find the effective date and term duration."
+    },
+    {
+      "type": "mixed",
+      "question": "Clause 2 says I must indemnify the University. Does the University indemnify me anywhere?",
+      "first_token_s": 4.45,
+      "total_s": 6.8,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 1.07,
+        "sources": 3.84,
+        "Writing the answer\u2026": 3.84
+      },
+      "search_query": "University indemnify Contractor",
+      "referenced": [
+        2
+      ],
+      "excerpts": 8,
+      "clause_excerpts": 3,
+      "c_cites": 1,
+      "d_cites": 2,
+      "tags_removed": 0,
+      "answer": "Looking at the contract excerpts, I don't see any reciprocal indemnification clause where the University indemnifies the Contractor.\n\nThe contract only contains [D2] which shows the one-sided indemnification clause you're asking about - where you (as Contractor) must \"defend, indemnify, and hold harmless University, its officers, employees, and agents\" [D2].\n\nThere is no corresponding clause in the contract excerpts that provides the University with reciprocal indemnification obligations to protect you from their actions or liabilities.\n\nThis is consistent with what the risk report identified in [C2] - the indemnification clause is \"overly broad and one-sided\" and \"lacks any limitation on the scope or amount of indemnification\" without reciprocal protection for the Contractor."
+    },
+    {
+      "type": "follow-up",
+      "question": "Is there a cap on it?",
+      "first_token_s": 3.93,
+      "total_s": 5.91,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 0.94,
+        "sources": 3.39,
+        "Writing the answer\u2026": 3.39
+      },
+      "search_query": "liability cap limitation on damages",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 1,
+      "d_cites": 2,
+      "tags_removed": 0,
+      "answer": "Looking at the indemnification clause in [D1] and [D2], there is **no cap** on the indemnification obligation.\n\nThe clause requires you to \"defend, indemnify, and hold harmless University... from and against all losses, expenses... damages, and liabilities of any kind resulting from or arising out of the Agreement\" - without any limitation on amount or scope.\n\nThis confirms what the risk report identified in [C2] - the clause is \"overly broad and one-sided\" and \"lacks any limitation on the scope or amount of indemnification, creating unlimited financial exposure for the University.\"\n\nThe contract excerpts do not contain any liability cap or monetary limitation on this indemnification obligation."
+    },
+    {
+      "type": "mixed",
+      "question": "Why is clause 1 risky and what does the contract say about cancelled events?",
+      "first_token_s": 4.3,
+      "total_s": 7.42,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 0.82,
+        "sources": 3.38,
+        "Writing the answer\u2026": 3.38
+      },
+      "search_query": "termination and force_majeure provisions for cancelled events in clause 1",
+      "referenced": [
+        1
+      ],
+      "excerpts": 8,
+      "clause_excerpts": 3,
+      "c_cites": 1,
+      "d_cites": 1,
+      "tags_removed": 0,
+      "answer": "[C1] identifies this as HIGH risk because it gives the University the unilateral right to cancel an event and demand a refund from the Contractor without providing the Contractor with any corresponding right to terminate or specifying conditions under which the Contractor can exit the agreement. This creates an unbalanced financial risk for the Contractor.\n\nRegarding cancelled events, the contract states: \"If any of the events set forth herein are cancelled or terminated, Contractor shall promptly refund the related sponsorship payment to University\" [D2]. \n\nThe contract doesn't define what constitutes \"termination\" or provide a timeline for refunds, and it only mentions the refund obligation triggered by cancellation or termination without specifying who has the right to cancel or under what conditions."
+    },
+    {
+      "type": "follow-up",
+      "question": "What happens if the event is postponed instead?",
+      "first_token_s": 4.44,
+      "total_s": 7.94,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 1.22,
+        "sources": 3.91,
+        "Writing the answer\u2026": 3.91
+      },
+      "search_query": "What happens if the event is postponed instead?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 1,
+      "d_cites": 2,
+      "tags_removed": 0,
+      "answer": "I couldn't find specific language in the contract excerpts about what happens if an event is postponed rather than cancelled or terminated [D1].\n\nThe contract only addresses cancellation or termination scenarios: \"If any of the events set forth herein are cancelled or terminated, Contractor shall promptly refund the related sponsorship payment to University\" [D1].\n\nThe risk report doesn't specifically flag this gap either, though [C1] does note the clause creates unilateral cancellation rights for the University without balancing the Contractor's rights.\n\n**In general**, when contracts don't address postponement specifically, courts often treat it as a material change that may excuse performance temporarily, but this depends on the specific circumstances and contract language. You would likely need to negotiate an amendment to clarify:\n- Whether postponement triggers the refund obligation\n- How long the Contractor must wait for a rescheduled event\n- Whether the Contractor can terminate if the event is postponed beyond a reasonable time\n\nThis appears to be a gap in the current contract terms that should be addressed during negotiation."
+    },
+    {
+      "type": "mixed",
+      "question": "Is the clause about using the University's name consistent with what the contract says elsewhere about publicity?",
+      "first_token_s": 5.21,
+      "total_s": 9.98,
+      "rewrite_used": false,
+      "marks": {
+        "Searching the contract\u2026": 0.0,
+        "sources": 4.58,
+        "Writing the answer\u2026": 4.58
+      },
+      "search_query": "Is the clause about using the University's name consistent with what the contract says elsewhere about publicity?",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 1,
+      "d_cites": 5,
+      "tags_removed": 0,
+      "answer": "Looking at the contract excerpts, I can see two relevant passages about using the University's name:\n\n**[D1]** contains the clause: \"Except as authorized herein, Contractor shall not use the name or mark of University in any form or manner in advertisements, reports, or other information released to the public without the prior written approval of University.\"\n\n**[D7]** contains the \"Endorsement disclaimer\": \"Nothing in this agreement shall be interpreted to indicate, imply, or otherwise suggest (i) that University supports, endorses, favors, or advances, any product or service offered, connected, or affiliated with Contractor; or (ii) that University endorses, favors, supports, or opposes, any proposal, measure, program of action, campaign, or public appeal that is advocated, promoted, advanced, or opposed by any other person or entity with respect to the subject matter presented by Contractor.\"\n\nThese two clauses work together and are consistent with each other:\n\n1. **The Use of University's Name clause [D1]** requires prior written approval for any use of the University's name/mark in public materials\n2. **The Endorsement disclaimer [D7]** clarifies that the University's participation doesn't constitute endorsement\n\nThe risk report [C3] notes that the endorsement disclaimer creates restrictions on how Contractor can reference the University relationship, but the contract itself provides a mechanism for approval through the \"prior written approval\" requirement in [D1].\n\nSo yes, the clause about using the University's name is consistent with the broader publicity provisions - the contract requires approval for name use while simultaneously disclaiming any endorsement, which together create a balanced approach to publicity rights."
+    },
+    {
+      "type": "invalid",
+      "question": "What does clause 40 say?",
+      "first_token_s": 4.0,
+      "total_s": 4.57,
+      "rewrite_used": true,
+      "marks": {
+        "Understanding your question\u2026": 0.0,
+        "Searching the contract\u2026": 0.86,
+        "sources": 3.35,
+        "Writing the answer\u2026": 3.35
+      },
+      "search_query": "Indemnification clause 40",
+      "referenced": [],
+      "excerpts": 8,
+      "clause_excerpts": 0,
+      "c_cites": 2,
+      "d_cites": 0,
+      "tags_removed": 0,
+      "answer": "I couldn't find clause #40 in the risk report. The report only contains 12 flagged clauses, numbered [C1] through [C12]. Clause #40 does not exist in this document."
+    }
+  ]
+}

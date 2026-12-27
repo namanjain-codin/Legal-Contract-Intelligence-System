@@ -1,0 +1,443 @@
+\section{Introduction}
+
+This chapter describes the design of the complete system as it stood at the end of the project. Sections~\ref{sec:overview} to \ref{sec:api} describe the core pipeline built in Phase 1: ingestion, dual-path indexing, hybrid retrieval with reranking, risk detection and the API. Where Phase 2 changed one of these components, the change is noted in the same section. Sections~\ref{sec:frontend} to \ref{sec:other} describe the new components of Phase 2: the web frontend with progress tracking, the QnA assistant, the evaluation framework, and smaller engineering improvements.
+
+\section{System Overview}
+\label{sec:overview}
+
+In Phase 1 the system consisted of four stages: (i) document ingestion and text extraction, (ii) chunking and dual-path indexing, (iii) hybrid retrieval and cross-encoder reranking, and (iv) LLM-based legal risk analysis, exposed through a REST API. Phase 2 kept these stages and added three parts around them: a web frontend with a background job manager, a question answering assistant that reuses the same index and retrieval stage, and an evaluation harness that runs the pipeline on a labelled benchmark. Figure~\ref{fig:architecture} shows the final architecture; Phase 2 components are drawn with a thick orange border. The system uses Python's \texttt{asyncio}, so retrieval queries, embedding requests and LLM calls run in parallel. Table~\ref{tab:stack} lists the technologies of each layer.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
+% Layer 1: frontend
+\node[newbox, fill=cIn, minimum width=13.4cm] (fe) at (0,0) {\textbf{Web Frontend} (HTML / CSS / JavaScript)\\Upload page \quad$\cdot$\quad live progress bar \quad$\cdot$\quad filterable risk report \quad$\cdot$\quad chat panel};
+% Layer 2: API
+\node[box, fill=cApi, minimum width=13.4cm] (api) at (0,-1.45) {\textbf{FastAPI layer} (api\_wrapper.py)\\POST /analyze \quad$\cdot$\quad POST /api/analyze/upload \quad$\cdot$\quad GET /api/jobs/\{id\} \quad$\cdot$\quad POST /api/chat};
+% Left column: analysis pipeline
+\node[newbox, fill=cNew, minimum width=4.2cm] (job) at (-4.6,-2.95) {Background Job Manager\\progress reporting};
+\node[box, fill=cProc, minimum width=4.2cm] (ing) at (-4.6,-4.25) {Stage 1: Ingestion\\text extraction, OCR, translation};
+\node[box, fill=cProc, minimum width=4.2cm] (idx) at (-4.6,-5.55) {Stage 2: Chunking +\\dual-path indexing};
+\node[box, fill=cRet, minimum width=4.2cm] (ret) at (-4.6,-6.85) {Stage 3: Hybrid retrieval +\\cross-encoder reranking};
+\node[newbox, fill=cLLM, minimum width=4.2cm] (risk) at (-4.6,-8.15) {Stage 4: LLM risk analysis\\15 categories (10 in Phase 1)};
+\node[box, fill=white, minimum width=4.2cm] (rep) at (-4.6,-9.45) {Risk report\\(JSON / text / web view)};
+% Middle: stores
+\node[box, fill=cStore, minimum width=3.2cm] (redis) at (0,-3.6) {Redis\\processed-document set};
+\node[box, fill=cStore, minimum width=3.2cm] (astra) at (0,-6.2) {Astra DB\\vector collection +\\keyword collection};
+% Right column: QnA
+\node[newbox, fill=cNew, minimum width=4.2cm] (qa) at (4.6,-2.95) {QnA Assistant (chat.py)};
+\node[newbox, fill=cNew, minimum width=4.2cm] (rw) at (4.6,-4.25) {Clause reference detection\\+ query rewrite (LLM)};
+\node[newbox, fill=cNew, minimum width=4.2cm] (sab) at (4.6,-5.55) {Clause-aware retrieval\\Search A + Search B};
+\node[newbox, fill=cNew, minimum width=4.2cm] (gen) at (4.6,-6.85) {Cited answer generation\\(streamed)};
+\node[newbox, fill=cNew, minimum width=4.2cm] (chk) at (4.6,-8.15) {Citation check};
+\node[newbox, fill=cNew, minimum width=4.2cm] (ev) at (4.6,-9.45) {Evaluation harness (evals/)\\Recall@15, Faithfulness,\\Category Precision};
+% Bottom: models
+\node[newbox, fill=cApi, minimum width=13.4cm] (nim) at (0,-10.85) {\textbf{NVIDIA NIM hosted models} (replaced OpenAI in Phase 2)\\embedding \quad$\cdot$\quad generation \quad$\cdot$\quad vision OCR \quad$\cdot$\quad evaluation judge};
+% Arrows
+\draw[arr, <->] (fe) -- (api);
+\draw[arr] (api.south -| job) -- (job);
+\draw[arr] (api.south -| qa) -- (qa);
+\draw[arr] (job) -- (ing);
+\draw[arr] (ing) -- (idx);
+\draw[arr] (idx) -- (ret);
+\draw[arr] (ret) -- (risk);
+\draw[arr] (risk) -- (rep);
+\draw[arr] (job.east) -- (redis.west);
+\draw[arr] (idx.east) -- (astra.west);
+\draw[arr] (astra.west) ++(0,-0.35) -- (ret.east);
+\draw[arr] (qa) -- (rw);
+\draw[arr] (rw) -- (sab);
+\draw[arr] (sab) -- (gen);
+\draw[arr] (gen) -- (chk);
+\draw[arr] (astra.east) -- (sab.west);
+\draw[darr, black!60] (ev.west) -- node[note, below, sloped] {runs Stages 3--4 on the benchmark} (risk.south east);
+\draw[arr] (chk.east) -- ++(0.45,0) |- (fe.east);
+\draw[arr] (rep.west) -- ++(-0.45,0) |- (fe.west);
+\end{tikzpicture}}
+
+\vspace{2mm}
+{\scriptsize
+\begin{tikzpicture}
+\node[box, minimum width=6mm, minimum height=3mm] at (0,0) {};
+\node[anchor=west] at (0.5,0) {Phase 1 component};
+\node[newbox, minimum width=6mm, minimum height=3mm] at (4,0) {};
+\node[anchor=west] at (4.5,0) {Added or changed in Phase 2};
+\end{tikzpicture}}
+\caption{Architecture of the final system. Thick orange borders mark Phase 2 components.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{3cm}|L{4.9cm}|L{5.6cm}|}
+\hline
+\textbf{Layer} & \textbf{Phase 1} & \textbf{Final system (Phase 2)} \\
+\hline
+API framework & FastAPI + Uvicorn & FastAPI + Uvicorn, with streaming responses \\
+\hline
+Frontend & -- & HTML, CSS and JavaScript served by FastAPI \\
+\hline
+LLM (generation) & OpenAI GPT-4o-mini & poolside/laguna-xs-2.1 (NVIDIA NIM) \\
+\hline
+Embedding model & text-embedding-3-small (1536-dim) & nvidia/nemotron-3.5-embed-1b (2048-dim) \\
+\hline
+Vision OCR & GPT-4o-mini Vision & nvidia/nemotron-3.5-super-vl-120b-a12b \\
+\hline
+Evaluation judge & -- & nvidia/nemotron-3-ultra-550b-a55b \\
+\hline
+Vector DB / cache & \multicolumn{2}{l|}{DataStax Astra DB / Redis} \\
+\hline
+Reranker & \multicolumn{2}{l|}{BAAI/bge-reranker-base (CrossEncoder)} \\
+\hline
+Text processing & \multicolumn{2}{l|}{LangChain text splitter, NLTK, PyMuPDF, python-docx, python-pptx, pandas, langdetect} \\
+\hline
+\end{tabular}
+\caption{Technology stack in Phase 1 and in the final system.}
+\label{tab:stack}
+\end{table}
+
+\section{Document Ingestion and Text Extraction}
+\label{sec:ingestion}
+
+The first stage determines the format of a document and extracts its text. Seven formats are supported: PDF (PyMuPDF, with scraping of embedded links), Word, PowerPoint, Excel, images, ZIP archives and web pages. Images are transcribed by a vision language model; in Phase 2 this moved from GPT-4o-mini to a vision model hosted on NVIDIA NIM, which required the image to be sent in the standard \texttt{image\_url} format and a larger output limit. After extraction, the language is detected with \texttt{langdetect}; non-English text is translated with \texttt{deep-translator} and appended to the original, so that both versions can be retrieved.
+
+In Phase 1 a document was always given as a URL. Phase 2 added direct upload from the browser. Each document receives a deterministic identifier, which namespaces its chunks in the vector database and is stored in Redis once indexing is complete, so that no document is processed twice. For uploads, Phase 2 derives the identifier from the file name and an MD5 hash of the file \emph{contents}, so a re-uploaded file reuses its index while a different file with the same name is indexed separately.
+
+\section{Chunking and Dual-Path Indexing}
+\label{sec:indexing}
+
+LangChain's \texttt{RecursiveCharacterTextSplitter} splits the text into chunks of about 1000 characters with an overlap of 100, breaking at paragraph, sentence and word boundaries. Two indexes are then built (Figure~\ref{fig:dualpath}). For the \textbf{dense path}, each chunk is embedded and stored in Astra DB with cosine similarity. Phase 1 used \texttt{text-embedding-3-small}; Phase 2 used \texttt{nemotron-3.5-embed-1b}, an asymmetric model that embeds chunks as \emph{passages} and search queries as \emph{queries}. Since vectors of different models cannot be compared, each embedding model writes to its own collection. For the \textbf{sparse path}, chunks are tokenised, lower-cased and filtered against the NLTK stopword list, and each token is mapped to the chunks that contain it in a separate Astra DB collection.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.62\textwidth}{!}{\begin{tikzpicture}[node distance=6mm]
+\node[box, fill=cIn] (t) {Extracted\\Document Text};
+\node[box, fill=cApi, below=of t] (cls) {Document Type\\Classifier};
+\node[box, fill=cApi, below=of cls] (sp) {RecursiveCharacter\\TextSplitter\\(1000 chars, 100 overlap)};
+\node[box, fill=black!5, below=8mm of sp] (ch) {Text Chunks\\$[c_1, c_2, \dots, c_n]$};
+\node[box, fill=cProc, below left=14mm and 22mm of ch] (emb) {NVIDIA embedding model\\nemotron-3.5-embed-1b\\(2048 dimensions)};
+\node[box, fill=cProc, below=of emb] (dv) {Dense Vectors\\$[\vec{v}_1, \dots, \vec{v}_n]$};
+\node[box, fill=cStore, below=of dv] (av) {Astra DB\\Vector Collection\\(cosine similarity)};
+\node[box, fill=cProc, below right=14mm and 22mm of ch] (tok) {NLTK Tokenizer\\+ Stopword Removal};
+\node[box, fill=cProc, below=of tok] (inv) {Inverted Index\\$\{token \rightarrow [chunk\_ids]\}$};
+\node[box, fill=cStore, below=of inv] (ak) {Astra DB\\Keyword Collection};
+\node[box, fill=cLLM, below=16mm of ch] (red) {Redis\\Mark as Processed};
+\draw[arr] (t) -- (cls);
+\draw[arr] (cls) -- (sp);
+\draw[arr] (sp) -- (ch);
+\draw[arr] (ch.west) -| node[lbl, above, pos=0.25] {Dense Path} (emb.north);
+\draw[arr] (ch.east) -| node[lbl, above, pos=0.25] {Sparse Path} (tok.north);
+\draw[arr] (emb) -- (dv);
+\draw[arr] (dv) -- (av);
+\draw[arr] (tok) -- (inv);
+\draw[arr] (inv) -- (ak);
+\draw[darr] (ch) -- (red);
+\node[note, below=3mm of red] {progress reported after\\each step (Phase 2)};
+\end{tikzpicture}}
+\caption{Dual-path indexing: dense vector embeddings and sparse inverted keyword index.}
+\label{fig:dualpath}
+\end{figure}
+
+\section{Hybrid Retrieval and Cross-Encoder Reranking}
+\label{sec:retrieval}
+
+For a query, semantic search (top $k_{semantic} = 30$ by cosine similarity) and keyword search (top $k_{keyword} = 30$ by number of matching tokens) run concurrently. The results are merged, and each candidate is tagged as found by \emph{semantic}, \emph{keyword} or \emph{both}. If the pool exceeds $k_{rerank} = 15$ candidates, the BAAI/bge-reranker-base cross-encoder scores each (query, candidate) pair, and the score is weighted by the source:
+
+\begin{equation}
+\text{score}_{adj} = \text{score}_{base} \times
+\begin{cases}
+w_{semantic} & \text{semantic only}\\
+w_{keyword} & \text{keyword only}\\
+w_{semantic} + w_{keyword} & \text{both paths}
+\end{cases}
+\end{equation}
+
+with normalised defaults $w_{semantic} = 0.7$ and $w_{keyword} = 0.3$. A chunk found by both paths gets the highest weight, since a match by meaning and by exact terms is very likely to be relevant. The top 15 candidates form the context for the LLM. All five parameters can be set per request. In Phase 2, the CPU-bound reranking call was moved to a worker thread; in Phase 1 it blocked the event loop, which became a problem once the frontend polled the server during an analysis.
+
+\section{Legal Risk Detection Module}
+\label{sec:risk}
+
+\subsection{Risk Categories (Extended in Phase 2)}
+
+Each risk category has a natural language query that guides retrieval. Phase 1 defined ten categories. In Phase 2 the taxonomy was reviewed against clause types common in sponsorship agreements, and five categories were added (Table~\ref{tab:categories}): \emph{compliance}, since sponsorships with public bodies and international organisations involve anti-bribery and procurement rules; \emph{warranties}; \emph{assignment}, since sponsors often need to transfer rights to agencies or new owners; \emph{force majeure}, since events are cancelled or postponed; and \emph{post-termination}, since branding obligations often continue after the agreement ends. The review also corrected the Phase 1 \emph{dispute} query, which mixed force majeure with dispute resolution and weakened retrieval for both.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{2.3cm}|C{0.9cm}|L{10.6cm}|}
+\hline
+\textbf{Category} & \textbf{Phase} & \textbf{Retrieval Query} \\
+\hline
+Termination & 1 & termination and cancellation clauses, penalties, and conditions under which either party can exit \\
+Exclusivity & 1 & exclusivity restrictions, non-compete obligations, and limitations on working with competitors \\
+Liability & 1 & indemnification, liability limitation, and insurance requirements \\
+IP Rights & 1 & intellectual property rights, brand usage terms, and content approval requirements \\
+Payment & 1 & payment terms, fee structures, royalties, revenue sharing, and financial penalties \\
+Performance & 1 & performance obligations, deliverables, milestones, and consequences of non-performance \\
+Dispute & 1, 2$^\ast$ & dispute resolution, governing law, jurisdiction, and arbitration clauses \\
+Confidentiality & 1 & confidentiality, non-disclosure, and data protection obligations \\
+Renewal & 1 & renewal, auto-renewal, and amendment terms and conditions \\
+Morality & 1 & morality clauses, reputation protection terms, and grounds for immediate termination \\
+\hline
+Compliance & 2 & anti-bribery, anti-corruption, sanctions, procurement, and regulatory compliance obligations \\
+Warranties & 2 & representations, warranties, disclaimers, and consequences of a breach of warranty \\
+Assignment & 2 & assignment, sub-licensing, change of control, and transfer of rights restrictions \\
+Force Majeure & 2 & force majeure, event cancellation, postponement, refund, and make-good provisions \\
+Post-Termination & 2 & obligations that survive termination: removal of branding, sell-off periods, return of materials, continued use of marks \\
+\hline
+\end{tabular}
+\caption{The fifteen risk categories and their retrieval queries (each phrased as ``What are the \dots?''). $^\ast$Revised in Phase 2 to remove force majeure.}
+\label{tab:categories}
+\end{table}
+
+\subsection{Parallel Retrieval, LLM Analysis and Deduplication}
+
+All category queries run concurrently through the retrieval stage, giving one set of excerpts per category. Each set is sent to the LLM with a specialised prompt that asks it to act as a legal risk analyst and to report only clauses that clearly and primarily belong to the category. The prompt defines three severity levels: \emph{high} (direct financial exposure, loss of key rights or unilateral termination power), \emph{medium} (a notable imbalance or ambiguity) and \emph{low} (a minor drafting gap). The model returns a JSON array in which each element holds the exact clause text, the severity, an explanation and one negotiation recommendation. The fifteen calls run in parallel, and in Phase 2 the JSON parsing was moved to a shared function used by both the API and the evaluation harness.
+
+A clause is often retrieved for several categories, for example a termination clause with a penalty. Clauses are therefore deduplicated by their first 100 characters: a duplicate adds its category to the clause's list and raises the severity to the highest level found. The report lists each clause once, sorted from high to low severity.
+
+\section{API Layer}
+\label{sec:api}
+
+Table~\ref{tab:endpoints} lists the endpoints of the final system. The Phase 1 endpoint \texttt{POST /analyze} returns either structured JSON (risk counts and the list of clauses) or a plain text report. Redis records which documents are indexed, so known documents skip directly to retrieval and analysis.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{3.8cm}|C{0.9cm}|L{9.1cm}|}
+\hline
+\textbf{Endpoint} & \textbf{Phase} & \textbf{Purpose} \\
+\hline
+POST /analyze & 1 & Analyse a contract given by URL and wait for the complete report (JSON or text). \\
+\hline
+POST /api/analyze/upload & 2 & Accept an uploaded file, start the analysis as a background job, return a job id. \\
+\hline
+GET /api/jobs/\{id\} & 2 & Return the stage, percentage, message and elapsed time of a job, and the report when done. \\
+\hline
+POST /api/chat & 2 & Answer a question about an analysed contract as a stream of events. \\
+\hline
+GET /health & 2 & Health check (served at \texttt{/} in Phase 1, which now serves the frontend). \\
+\hline
+\end{tabular}
+\caption{API endpoints of the final system.}
+\label{tab:endpoints}
+\end{table}
+
+\section{Phase 2: Web Frontend and Progress Tracking}
+\label{sec:frontend}
+
+In Phase 1 the system could only be used through command-line API requests. Phase 2 added a web frontend in plain HTML, CSS and JavaScript, served by the same FastAPI application. It has three views: upload, progress and risk report (Figures~\ref{fig:ui-upload-progress} and \ref{fig:ui-report}). The upload view accepts a dragged or selected file of up to 25~MB; the browser and the server both check its type and size.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\textwidth]{screens/upload.png}\hfill
+\includegraphics[width=0.49\textwidth]{screens/progress.png}
+\caption{Upload view (left) and progress view during the risk analysis stage (right).}
+\label{fig:ui-upload-progress}
+\end{figure}
+
+\subsection{Background Jobs and Real Progress Tracking}
+
+An analysis takes from about twenty seconds to over a minute. Instead of a blank screen or an indeterminate spinner, the frontend shows a progress bar tied to the actual work, which was possible because the pipeline consists of distinct stages whose completion can be measured. The analysis therefore became a background job (Figure~\ref{fig:jobflow}). The upload endpoint stores the job in an in-memory table, starts the pipeline as an \texttt{asyncio} task and immediately returns a job identifier. The pipeline reports progress through a callback held in a Python \texttt{ContextVar}, which keeps concurrent jobs separate and is inherited by the parallel tasks inside a job; without a callback, for example in the evaluation harness, reporting does nothing. The frontend polls the job once per second.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.68\textwidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[lbl] at (-5,0) {Browser};
+\node[lbl] at (0,0) {FastAPI server};
+\node[lbl] at (5,0) {Analysis pipeline};
+\draw[black!40, dashed] (-5,-0.3) -- (-5,-8.2);
+\draw[black!40, dashed] (0,-0.3) -- (0,-8.2);
+\draw[black!40, dashed] (5,-0.3) -- (5,-8.2);
+\draw[arr] (-5,-0.8) -- node[note, above] {POST /api/analyze/upload (file)} (0,-0.8);
+\draw[arr] (0,-1.3) -- node[note, above] {create job, start task} (5,-1.3);
+\draw[arr] (0,-1.8) -- node[note, above] {202: job\_id} (-5,-1.8);
+\draw[arr] (5,-2.6) -- node[note, above] {report\_progress(stage, \%, message)} (0,-2.6);
+\draw[arr] (-5,-3.2) -- node[note, above] {GET /api/jobs/\{id\} (every 1 s)} (0,-3.2);
+\draw[arr] (0,-3.7) -- node[note, above] {stage, progress, message, elapsed} (-5,-3.7);
+\node[box, fill=cIn, font=\tiny] at (-5,-4.4) {update bar\\and step list};
+\draw[arr] (5,-5.3) -- node[note, above] {more progress reports \dots} (0,-5.3);
+\draw[arr] (5,-6.3) -- node[note, above] {result (risky clauses)} (0,-6.3);
+\draw[arr] (-5,-6.9) -- node[note, above] {GET /api/jobs/\{id\}} (0,-6.9);
+\draw[arr] (0,-7.4) -- node[note, above] {status: done + report} (-5,-7.4);
+\node[box, fill=cIn, font=\tiny] at (-5,-8.0) {show risk report};
+\end{tikzpicture}}
+\caption{Background job and progress polling between the browser, the server and the pipeline.}
+\label{fig:jobflow}
+\end{figure}
+
+Each stage was given a band of the percentage scale, roughly in proportion to its share of the time (Table~\ref{tab:bands}). Within a stage, progress advances as units of work finish. The percentage never moves backwards. For a document that is already indexed, the bar starts at 55\% and the first steps are marked ``already indexed''. Reloading the page resumes polling of the same job, and a document without extractable text ends with a clear error instead of an empty report.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Stage} & \textbf{Band (\%)} & \textbf{Progress advances when} \\
+\hline
+Extract text & 5--15 & extraction, link scraping and translation finish \\
+Chunk and keyword index & 15--25 & chunks and the inverted index are stored \\
+Generate embeddings & 25--45 & each embedding batch returns \\
+Save to vector store & 45--55 & vectors are written and the document is marked indexed \\
+Retrieve clauses & 55--65 & each category is retrieved and reranked \\
+Analyse risks & 65--98 & each of the 15 category LLM calls returns \\
+Done & 100 & the report is assembled \\
+\hline
+\end{tabular}
+\caption{Progress bands assigned to the pipeline stages.}
+\label{tab:bands}
+\end{table}
+
+\subsection{Risk Report View}
+
+The report view (Figure~\ref{fig:ui-report}) shows the number of risks per severity, which also act as filters. Each clause is a card with a coloured border for its severity, its categories, the quoted clause, the explanation and the suggested negotiation. A filter bar that stays visible while scrolling filters by severity or category and searches the text. The page also lists the categories with no findings and allows the report to be downloaded as JSON. Model output is always inserted as plain text, never as HTML.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{screens/report.png}
+\caption{Risk report view with severity counts, filters and clause cards.}
+\label{fig:ui-report}
+\end{figure}
+
+\section{Phase 2: Interactive Question Answering Assistant}
+\label{sec:qna}
+
+The Phase 1 report named an interactive question interface as its main future extension, because a one-shot report cannot answer follow-up questions about a flagged clause or about parts of the contract that were not flagged. Phase 2 added a QnA assistant that answers from two labelled sources:
+
+\begin{itemize}
+    \item \textbf{Risk report, [C1]\dots[Cn]:} the clauses on the report page, with their risk level, categories, explanation and recommendation. The numbers match the clause cards, so ``clause 10'' means [C10]. The report is small and is included in full with every question.
+    \item \textbf{Contract excerpts, [D1]\dots[Dk]:} passages of the contract retrieved for the current question; the numbering restarts for each question.
+\end{itemize}
+
+The assistant does not try to decide whether a question concerns the report or the contract, since many questions need both, such as ``Why is clause 2 risky, and does the University indemnify me anywhere?''. Both sources are always provided, at a cost of one to two seconds of retrieval, and the labels and instructions guide the model to the right source. Figure~\ref{fig:qna} shows the flow for one question.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.70\textwidth}{!}{\begin{tikzpicture}[node distance=5.5mm]
+\node[box, fill=cIn, minimum width=7.2cm] (in) {User question + last 3 exchanges + risk report + document id};
+\node[newbox, fill=cNew, below=of in, minimum width=7.2cm] (s1) {\textbf{Step 1:} clause reference detection (regular expression)\\``clause 10'', ``\#10'' $\rightarrow$ [C10] \quad (``Section 10'' is ignored)};
+\node[draw, diamond, aspect=2.6, fill=black!5, font=\scriptsize, align=center, inner sep=1pt, below=of s1] (d) {chat history or\\clause reference?};
+\node[newbox, fill=cLLM, below=8mm of d, minimum width=7.2cm] (s2) {\textbf{Step 2:} query rewrite (LLM, temperature 0)\\uses a one-line-per-clause index of the report\\$\rightarrow$ \{search\_query, referenced\_clauses\}};
+\node[box, fill=white, right=8mm of d, text width=2.6cm] (skip) {search with the\\question as typed};
+\node[newbox, fill=cRet, below left=8mm and -32mm of s2, text width=4.6cm] (sa) {\textbf{Search A} (per referenced clause)\\clause's own text $\rightarrow$ vector search\\best chunk by 5-word overlap\\+ neighbouring chunks ($\pm 1$)\\always kept};
+\node[newbox, fill=cRet, below right=8mm and -32mm of s2, text width=4.6cm] (sb) {\textbf{Search B} (search query)\\existing hybrid retrieval\\+ cross-encoder reranking\\top 8 passages};
+\node[newbox, fill=cProc, below=33mm of s2, minimum width=7.2cm] (m) {Merge, remove duplicates, label [D1] \dots [Dk]};
+\node[newbox, fill=cProc, below=of m, minimum width=7.2cm] (p) {\textbf{Step 4:} build messages\\system rules $\cdot$ history ([D] tags removed) $\cdot$ report [C1..Cn]\\$\cdot$ excerpts [D1..Dk] $\cdot$ note on referenced clauses $\cdot$ original question};
+\node[newbox, fill=cLLM, below=of p, minimum width=7.2cm] (g) {\textbf{Step 5:} answer generation (LLM, temperature 0.1, streamed)};
+\node[newbox, fill=cProc, below=of g, minimum width=7.2cm] (c) {Citation check: remove tags that point to no source};
+\node[newbox, fill=cIn, below=of c, minimum width=7.2cm] (ui) {Chat panel: [C\#] chip scrolls to the clause card, [D\#] chip shows the passage};
+\draw[arr] (in) -- (s1);
+\draw[arr] (s1) -- (d);
+\draw[arr] (d) -- node[note, right] {yes} (s2);
+\draw[arr] (d) -- node[note, above] {no} (skip);
+\draw[arr] (s2.south) -- ++(0,-0.25) -| (sa.north);
+\draw[arr] (s2.south) -- ++(0,-0.25) -| (sb.north);
+\draw[arr] (skip.south) |- ($(sb.north)+(0.9,0.45)$) -- ($(sb.north)+(0.9,0)$);
+\draw[arr] (sa.south) -- ++(0,-0.25) -| (m.north);
+\draw[arr] (sb.south) -- ++(0,-0.25) -| (m.north);
+\draw[arr] (m) -- (p);
+\draw[arr] (p) -- (g);
+\draw[arr] (g) -- (c);
+\draw[arr] (c) -- (ui);
+\node[lbl, left=3mm of sa, text=black!60] {Step 3};
+\end{tikzpicture}}
+\caption{Block flow of the Phase 2 QnA assistant for one question.}
+\label{fig:qna}
+\end{figure}
+
+\textbf{Step 1: clause references.} Regular expressions find the clause numbers the user typed (``clause 10'', ``clause \#10'', ``clauses 2 and 5'', ``\#10''). References to the contract's own numbering, such as ``Section 10'', are not matched. Numbers that do not exist in the report are kept aside, so the assistant can say that the report has, for example, only 15 clauses instead of guessing.
+
+\textbf{Step 2: query rewriting.} Two kinds of question fail if searched as typed: follow-ups that depend on the conversation (``Is there a cap on it?''), and questions using report numbers (``Why is clause 10 risky?''), since ``clause 10'' does not appear in the contract. Following the rewrite-retrieve-read idea of Ma et al.~\cite{ma2023queryrewriting}, an LLM rewrites such questions; the step runs only when there is chat history or a clause reference. It receives the question, the last three exchanges and a \emph{clause index} with one line per report clause (number, severity, categories, first fifteen words), and returns JSON with a standalone \texttt{search\_query} in contract wording and the \texttt{referenced\_clauses}, including clauses referred to indirectly. For example, after a discussion of clause 2, ``Is there a cap on it?'' was rewritten to ``limitation or cap on Contractor's indemnification liability to University''. If the call fails, the original question is used.
+
+\textbf{Step 3: clause-aware retrieval.} \emph{Search A} runs for each referenced clause: the clause's own text is used as a vector query, the candidate with the largest overlap of five-word sequences is chosen as the chunk that contains the clause, and the chunks just before and after it are added, because a clause is often split across 1000-character chunks. These passages are always kept. \emph{Search B} sends the rewritten query through the hybrid retrieval and reranking stage and keeps the top eight passages, such as definitions and related sections. The results are merged, deduplicated and labelled [D1]\dots[Dk].
+
+\textbf{Steps 4 and 5: prompt and answer.} The model receives a system message, the last three exchanges as plain text, and a final message holding the report, the excerpts, a note naming the referenced clauses, and the original question (Table~\ref{tab:messages}). [D] tags are removed from the history, because [D] numbers restart for each question; [C] tags are kept. The answer is generated at temperature 0.1 and streamed to the browser as newline-delimited JSON events (\emph{status}, \emph{sources}, \emph{token}, \emph{done}). Finally, a citation check removes any tag that points to a source that was not provided.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{|L{2.1cm}|L{12cm}|}
+\hline
+\textbf{Message} & \textbf{Content} \\
+\hline
+system & What [C] and [D] sources are and when to use each; cite every fact inline; trust the contract over the report if they disagree; if the answer is missing say ``I couldn't find this in the sections I searched'', never ``the contract does not contain it''; mark general legal explanations with ``In general''; no definitive legal advice. \\
+\hline
+history & The last three question-and-answer exchanges, with [D] tags removed. \\
+\hline
+user & Report [C1]\dots[Cn], excerpts [D1]\dots[Dk], note on referenced or invalid clause numbers, original question. \\
+\hline
+\end{tabular}
+\caption{Messages sent to the chat model for each question.}
+\label{tab:messages}
+\end{table}
+
+The server keeps no chat state: the browser holds the report and sends it, with the last three exchanges, on every question, so the assistant keeps working after a server restart. The chat panel (Figure~\ref{fig:ui-chat}) opens beside the report, or full screen on mobile. It offers starter questions, an ``Ask about this'' button on every clause card, a status line for each step, and streamed text. A [C] chip scrolls to and highlights the clause card; a [D] chip opens the cited passage under the answer.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{screens/chat.png}
+\caption{Chat panel beside the risk report, with citation chips.}
+\label{fig:ui-chat}
+\end{figure}
+
+\section{Phase 2: Evaluation Framework}
+\label{sec:evalfw}
+
+Phase 1 measured speed but not the quality of the output. Phase 2 added an evaluation harness (\texttt{evals/evaluate.py}) that runs the real pipeline on a labelled benchmark and computes three metrics, each testing a different stage so that a failure can be traced to its cause (Figure~\ref{fig:evalflow}).
+
+\textbf{Benchmark.} One test case per risk category, all on the GGGI--Hanwha sponsorship agreement (39 chunks). Each case holds the category, its query and the ground-truth clauses a reviewer would expect, cut verbatim from the contract: 32 clauses in total. The \emph{force majeure} case is a negative case, since the contract has no such clause. The harness refuses to run if a query differs from the pipeline's query.
+
+\textbf{Context Recall@k} measures whether retrieval found the clauses that matter, computed in code. A ground-truth clause $g$ counts as retrieved if enough of its five-word sequences (shingles) appear in the top $k = 15$ chunks:
+\begin{equation}
+\text{cov}(g) = \frac{|S_5(g) \cap S_5(\text{top-}k)|}{|S_5(g)|}, \qquad
+\text{Recall@}k = \frac{|\{g \in G : \text{cov}(g) \ge 0.6\}|}{|G|}
+\end{equation}
+Shingles tolerate different chunk boundaries and small formatting differences.
+
+\textbf{Faithfulness} measures whether flagged risks are grounded in the contract. A judge LLM checks each quoted clause and each factual statement in the explanation against the full retrieved context, with a yes/no verdict per item; opinions and recommendations are not graded:
+\begin{equation}
+\text{Faithfulness} = \frac{\text{supported quotes} + \text{supported factual claims}}{\text{quotes} + \text{factual claims}}
+\end{equation}
+
+\textbf{Category Precision} is the fraction of flagged clauses that the judge places in the reported category. All metrics are computed per category and macro-averaged; recall is undefined for the negative case.
+
+The judge, \texttt{nemotron-3-ultra-550b-a55b}, is larger than the model being graded. Following Zheng et al.~\cite{zheng2023judging}, it never gives a holistic score, only yes/no verdicts on single items in a fixed JSON format. Calls are retried up to four times and limited to three in parallel to respect rate limits, and a saved pipeline run can be re-graded without re-running the pipeline.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.62\textwidth}{!}{\begin{tikzpicture}[node distance=6mm and 6mm]
+\node[box, fill=cIn, minimum width=5.5cm] (b) {benchmark.json\\15 cases, 32 ground-truth clauses};
+\node[box, fill=cProc, below=of b, minimum width=5.5cm] (i) {Index contract if needed};
+\node[box, fill=cRet, below=of i, minimum width=5.5cm] (r) {Run pipeline per category\\retrieval + rerank (top 15) + risk analysis};
+\node[box, fill=cStore, below left=8mm and -4mm of r, text width=3.3cm] (m1) {\textbf{Context Recall@15}\\code: 5-word shingles\\vs ground truth};
+\node[box, fill=cLLM, below=8mm of r, text width=3.3cm] (m2) {\textbf{Faithfulness}\\judge: yes/no per\\quote and claim};
+\node[box, fill=cLLM, below right=8mm and -4mm of r, text width=3.3cm] (m3) {\textbf{Category Precision}\\judge: yes/no\\per clause};
+\node[box, fill=cApi, below=22mm of r, minimum width=5.5cm] (agg) {Macro-average across categories};
+\node[box, fill=white, below=of agg, minimum width=5.5cm] (o) {eval\_report.csv, eval\_details.json,\\pipeline\_outputs.json};
+\draw[arr] (b) -- (i);
+\draw[arr] (i) -- (r);
+\draw[arr] (r.south) -- ++(0,-0.3) -| (m1.north);
+\draw[arr] (r) -- (m2);
+\draw[arr] (r.south) -- ++(0,-0.3) -| (m3.north);
+\draw[arr] (m1.south) |- (agg.west);
+\draw[arr] (m2) -- (agg);
+\draw[arr] (m3.south) |- (agg.east);
+\draw[arr] (agg) -- (o);
+\end{tikzpicture}}
+\caption{Flow of the Phase 2 evaluation harness.}
+\label{fig:evalflow}
+\end{figure}
+
+An earlier script based on the RAGAS library had reported a faithfulness of 0.06 and a context recall of 0.23, while a manual check found 34 of 38 quotes verbatim in the contract and 17 of 20 expected clauses retrieved. The script had passed the judge only the first five chunks, cut to 600 characters each. Two rules followed for the new harness: the judge must see the full context the pipeline used, and every metric must be checkable by hand.
+
+\section{Phase 2: Reliability and Other Engineering Improvements}
+\label{sec:other}
+
+\textbf{Handling provider rate limits.} Each analysis sends fifteen LLM requests at once, and the free tier of the model provider rejects bursts of requests with HTTP status 429. In the first version, a failed call was treated like an empty answer, so a category could disappear from the report without any sign (Section~\ref{sec:ratelimit}). Two changes were made. First, model calls that fail with a rate limit, a timeout or a server error are retried up to five times with exponential back-off (about 2, 4, 8 and 16~s, with random jitter, or the delay requested by the server), and the progress message tells the user that the system is waiting. The chat assistant uses the same mechanism. Second, a category whose call still fails, or whose output cannot be parsed, is no longer counted as having no risks: it is returned in a \texttt{categories\_failed} list with a reason, the text report carries a warning, and the report page states ``Analysed 13 of 15 risk categories'' with a banner naming the missing categories and an \emph{Analyse again} button. Failed categories are also excluded from the list of categories without findings.
+
+Several smaller changes supported the new features. The OpenAI models were replaced by open models hosted on NVIDIA NIM, which offers a free development tier; several of these hosted models were retired by the provider during Phase 2, and because model names are configuration constants, each replacement was a small change. Each embedding model writes to its own collection, so vectors of different models are never mixed. Astra DB writes and reranking run in worker threads, so progress polls and chat requests are served during an analysis. Finally, the server asks browsers to revalidate the frontend files on each load, so users always receive the current version.
+
+\section{Summary}
+
+The Phase 1 pipeline ingests documents in seven formats, indexes them with dense and sparse indexes, retrieves context with parallel hybrid search and cross-encoder reranking, and detects risky clauses with a structured prompt. Phase 2 extended the taxonomy to fifteen categories, made the system usable through a web frontend whose progress bar follows the real pipeline, added a QnA assistant that combines the report with clause-aware retrieval and cites its sources, and introduced an evaluation framework with one retrieval metric and two LLM-as-a-judge metrics.

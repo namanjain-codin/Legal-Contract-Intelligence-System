@@ -1,0 +1,43 @@
+\section{The Area of Work}
+
+This project lies at the intersection of Natural Language Processing (NLP), Information Retrieval and Legal Technology, with a focus on sponsorship agreements. These agreements set out the terms of a partnership between a sponsor and a sponsored party in sports, entertainment, education, marketing and corporate events. They are written in dense legal language and govern important rights and obligations such as termination, intellectual property, exclusivity, liability, payment and dispute resolution. Under this project, a RAG-based Legal Contracts Intelligence System was designed and developed. It reads a contract, indexes it for hybrid retrieval, and uses a large language model (LLM) to identify the clauses that may expose either party to legal or financial risk.
+
+\section{Problem Addressed}
+
+Manual contract review is slow, expensive and needs legal knowledge. Risky or ambiguous clauses are easy to miss, especially for readers without a legal background, and many smaller organisations sign agreements whose one-sided clauses, missing protections or vague wording later lead to financial loss or the loss of rights.
+
+The first phase of the project addressed the core of this problem: automatically finding and explaining risky clauses. Three problems remained after it. First, the system could only be used through API calls from the command line, which is impractical for its intended users. Second, a one-shot report could not answer follow-up questions about a flagged clause or about parts of the contract that were not flagged. Third, there was no repeatable way to measure whether the retrieved evidence was correct, whether the explanations were grounded in the contract, or whether clauses were placed in the right risk category. The second phase was planned around these three gaps, together with a broader coverage of risk types.
+
+\section{Existing System}
+
+Existing tools fall into two groups. \textbf{Traditional keyword-based systems} match terms such as ``indemnification'' or ``penalty''. They are fast but cannot capture the meaning of a clause, miss risks expressed in indirect language, produce many false positives and negatives, and cannot judge severity or suggest changes. \textbf{AI-powered review platforms} use LLMs, but most are general-purpose rather than designed for sponsorship agreements, rely on semantic search alone, and rarely rerank their evidence. They usually present a static report: interactive, source-cited question answering over the contract and its risk report is rarely offered, and published evaluations of such systems are often limited to clause detection accuracy.
+
+\section{Objectives and Phases of the Project}
+
+The objective of Phase 1 was to build the core pipeline: multi-format ingestion with language detection and translation, dense and sparse indexing, parallel hybrid retrieval with cross-encoder reranking, and detection of risky clauses across ten risk categories with severity, explanation and recommendation. The objectives of Phase 2 were to extend the taxonomy to fifteen categories, to develop a web frontend in which a user uploads a contract, follows the progress of the analysis and explores the findings, to develop a QnA assistant that answers questions about the risk report and the full contract with citations, and to design an evaluation framework that measures retrieval quality, grounding and category correctness. Table~\ref{tab:phases} summarises the work of each phase; Phase 2 built on the complete Phase 1 pipeline, so all Phase 1 components remain part of the final system. The rest of the report reviews the related literature (Chapter~\ref{ch:literature}), describes the design of the complete system (Chapter~\ref{ch:new}), presents the results of both phases (Chapter~\ref{ch:result}), and concludes with limitations and future work (Chapter~\ref{ch:conclude}).
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\begin{tabular}{|L{3cm}|L{5.4cm}|L{5.6cm}|}
+\hline
+\textbf{Area} & \textbf{Phase 1} & \textbf{Phase 2} \\
+\hline
+Document ingestion & Seven input formats, link scraping, language detection and translation & Direct file upload; content-based document identifiers \\
+\hline
+Indexing and retrieval & Dense + sparse indexing, parallel hybrid retrieval, cross-encoder reranking & Reused; blocking database and reranking calls moved off the event loop \\
+\hline
+Risk detection & Ten risk categories, severity levels, deduplication & Fifteen categories; dispute and force majeure separated \\
+\hline
+User interface & REST API used through command-line requests & Web frontend with live progress bar and filterable report \\
+\hline
+Question answering & Not available (future work) & QnA assistant with query rewriting and cited answers \\
+\hline
+Evaluation & Latency and qualitative examples & Benchmark with Recall@15, Faithfulness, Category Precision \\
+\hline
+Model provider & OpenAI (GPT-4o-mini, text-embedding-3-small) & NVIDIA NIM hosted open models \\
+\hline
+\end{tabular}
+\caption{Summary of the work completed in Phase 1 and Phase 2.}
+\label{tab:phases}
+\end{table}
